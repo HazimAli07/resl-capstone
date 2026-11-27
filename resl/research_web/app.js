@@ -22,7 +22,7 @@ function selectScenario(name) {
   document.querySelectorAll('[data-scenario]').forEach(button => {
     const active=button.dataset.scenario===name; button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
   });
-  $('#case-label').textContent=`${name.toUpperCase()} · FICTIONAL`;
+  $('#case-label').textContent=`ILLUSTRATIVE · ${name.replace(' example','').toUpperCase()}`;
   $('#form-error').hidden=true; clearResult();
 }
 
@@ -32,7 +32,7 @@ function showView(view) {
     const active=button.dataset.view===view;button.classList.toggle('active',active);
     if(active) button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
   });
-  $('#breadcrumb-current').textContent={application:'Application',comparison:'Compare examples',results:'Study results',model:'How the model works'}[view];
+  $('#breadcrumb-current').textContent={application:'Assessment',comparison:'Scenarios',results:'Model performance',model:'Methodology'}[view];
   window.scrollTo({top:0,behavior:'instant'});
 }
 
@@ -42,15 +42,15 @@ function curveChart(series,{xLabel,yLabel,max=1,diagonal=false}) {
   let svg=`<svg viewBox="0 0 450 330" role="img" aria-label="${escapeHtml(yLabel)} versus ${escapeHtml(xLabel)}">`;
   for(let i=0;i<=4;i++) {
     const value=max*i/4,y=top+height-height*i/4,x=left+width*i/4;
-    svg+=`<path d="M${left} ${y}H${left+width}" stroke="#e3e9ec"/><text x="48" y="${y+5}" text-anchor="end" fill="#536d7b" font-size="13">${(100*value).toFixed(0)}%</text><text x="${x}" y="282" text-anchor="middle" fill="#536d7b" font-size="13">${(100*value).toFixed(0)}%</text>`;
+    svg+=`<path d="M${left} ${y}H${left+width}" stroke="#30312e"/><text x="48" y="${y+5}" text-anchor="end" fill="#ada99e" font-size="13">${(100*value).toFixed(0)}%</text><text x="${x}" y="282" text-anchor="middle" fill="#ada99e" font-size="13">${(100*value).toFixed(0)}%</text>`;
   }
-  if(diagonal) svg+=`<path d="M${point(0,0)} L${point(max,max)}" stroke="#acb8bf" stroke-dasharray="5 5" fill="none"/>`;
+  if(diagonal) svg+=`<path d="M${point(0,0)} L${point(max,max)}" stroke="#777366" stroke-dasharray="5 5" fill="none"/>`;
   for(const [index,line] of series.entries()) {
-    const color=index ? '#b38c55' : '#245b73';
+    const color=index ? '#e8d5aa' : '#d7b875';
     svg+=`<polyline points="${line.values.map(([x,y]) => point(x,y)).join(' ')}" fill="none" stroke="${color}" stroke-width="2.6"/>`;
     if(line.dots) svg+=line.values.map(([x,y]) => {const [cx,cy]=point(x,y).split(',');return `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${color}"/>`;}).join('');
   }
-  return svg+`<text x="238" y="317" text-anchor="middle" fill="#536d7b" font-size="14">${escapeHtml(xLabel)}</text><text transform="translate(15 143) rotate(-90)" text-anchor="middle" fill="#536d7b" font-size="14">${escapeHtml(yLabel)}</text></svg>`;
+  return svg+`<text x="238" y="317" text-anchor="middle" fill="#ada99e" font-size="14">${escapeHtml(xLabel)}</text><text transform="translate(15 143) rotate(-90)" text-anchor="middle" fill="#ada99e" font-size="14">${escapeHtml(yLabel)}</text></svg>`;
 }
 
 function renderStudy() {
@@ -60,7 +60,7 @@ function renderStudy() {
   const fixed=test.frozen_cutoff;
   $('#test-interpretation').textContent=`The model ranks events above non-events with ROC AUC ${test.roc_auc.toFixed(3)}. At the frozen ${pct(fixed.cutoff)} cutoff, it flags ${pct(fixed.review_fraction)} of test loans, captures ${pct(fixed.recall)} of events and has ${pct(fixed.precision)} precision. The cutoff targeted 10% review capacity on validation; that capacity did not transfer to 2022.`;
   $('#calibration-interpretation').textContent=`Calibration did not transfer: mean estimate ${pct(test.mean_probability)}, observed event rate ${pct(test.prevalence)}. Brier ${test.brier.toFixed(4)} versus ${study.final_test.train_prevalence_benchmark.brier.toFixed(4)} for the frozen training-prevalence benchmark. The percentages overestimate later-vintage outcomes and are not reliable individual default probabilities.`;
-  $('#study-alert').textContent=`Research finding: this model ranks outcomes, but overestimates the later test's event rate (${pct(test.mean_probability)} estimated vs ${pct(test.prevalence)} observed). Interpret the percentage as a research model output.`;
+  $('#study-alert').textContent=`Calibration limitation · ${pct(test.mean_probability)} mean estimate vs ${pct(test.prevalence)} observed in 2022. Probability estimates require further validation.`;
   $('#study-alert').hidden=false;
   $('#roc-chart').innerHTML=curveChart([{values:study.final_test.curves.roc}],{xLabel:'False positive rate',yLabel:'True positive rate',diagonal:true});
   $('#calibration-chart').innerHTML=curveChart([{values:test.calibration_deciles.map(b => [b.mean_probability,b.observed_rate]),dots:true}],{xLabel:'Mean model estimate',yLabel:'Observed event rate',diagonal:true,max:.25});
@@ -84,7 +84,7 @@ form.addEventListener('submit',event => {
     const result=predict(Object.fromEntries(new FormData(form).entries()));lastResult=result;
     $('#score').textContent=(100*result.probability).toFixed(2);$('#score-fill').style.width=`${100*result.probability}%`;
     $('#checked-count').textContent='9';$('#missing-count').textContent=String(result.missing_fields.length);
-    $('#priority').textContent=result.review_priority?'Above research cutoff':'Below research cutoff';
+    $('#priority').textContent=result.review_priority?'Above frozen threshold':'Below frozen threshold';
     $('#result-state').textContent='Calculation complete';$('#result-state').classList.add('ready');$('#download-result').disabled=false;
     if(result.missing_fields.length) {$('#missing-note').textContent=`Missing: ${result.missing_fields.map(f => configuration.labels[f]).join(', ')}. Numeric fields use training medians and missingness flags.`;$('#missing-note').hidden=false;}
     if(result.outside_training_ranges.length) {$('#range-note').textContent=`Outside the observed training range: ${result.outside_training_ranges.map(f => configuration.labels[f]).join(', ')}. This example extrapolates beyond the training sample.`;$('#range-note').hidden=false;}
