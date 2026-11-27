@@ -4,14 +4,18 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import numpy as np
 from resl.hazim_training import synthetic_cohort, train_candidates
-from resl.research_experiment import (fit_calibration, calibrated, capacity_cutoff,
-                                      metrics, checked_inputs)
 from resl.research_model import FORMAT, ResearchModel
 from resl.research_cohort import frozen_model_record
+try:
+    import numpy as np
+    from resl.research_experiment import fit_calibration, calibrated, capacity_cutoff, metrics
+    MODEL_DEPENDENCIES = True
+except ImportError:
+    MODEL_DEPENDENCIES = False
 
 
+@unittest.skipUnless(MODEL_DEPENDENCIES, 'Optional model dependencies are installed in the model CI job')
 class ResearchExperimentTests(unittest.TestCase):
     def test_sigmoid_fit_is_finite_and_monotone(self):
         p = np.linspace(.01, .8, 100)
