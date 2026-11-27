@@ -104,9 +104,10 @@ def rule_probability(rows):
         if not all(row[f] is not None for f in ('credit_score', 'dti', 'ltv')):
             values.append(np.nan)
             continue
-        score = ((2 if row['credit_score'] < 620 else 1 if row['credit_score'] < 680 else 0)
-                 +(2 if row['dti'] > 43 else 1 if row['dti'] > 36 else 0)
-                 +(2 if row['ltv'] > 90 else 1 if row['ltv'] > 80 else 0))
+        # Inclusive boundaries match the documented original rule ranking.
+        score = ((2 if row['credit_score'] <= 620 else 1 if row['credit_score'] <= 680 else 0)
+                 +(2 if row['dti'] >= 43 else 1 if row['dti'] >= 36 else 0)
+                 +(2 if row['ltv'] >= 90 else 1 if row['ltv'] >= 80 else 0))
         values.append((score+.5)/7)  # Monotone mapping for fitting sigmoid; not a claimed probability.
     return np.array(values), eligible
 
@@ -123,6 +124,31 @@ def checked_inputs(train_path, validation_path, review_path, access_path):
     if validate_partition(train, 'train', review) & validate_partition(validation, 'validation', review):
         raise ValueError('Overlapping train and validation loan IDs')
     return train, validation, review
+
+
+def checked_test_inputs(data_dir, frozen_path):
+    """Verify prepared files and disjoint IDs after the unused-freeze gate."""
+    freeze = frozen_model_record(frozen_path)
+    data_dir = Path(data_dir)
+    quality = json.loads((data_dir/'test_quality.json').read_text())
+    if (quality.get('partition') != 'test' or quality.get('vintage_year') != 2022
+            or quality.get('label_cutoff') != freeze.get('test_cutoff')
+            or sha(data_dir/'test.csv') != quality.get('csv_sha256')):
+        raise ValueError('Final-test file differs from its prepared-source evidence')
+    seen = set()
+    for split in ('train', 'validation'):
+        path = data_dir/f'{split}.csv'
+        if sha(path) != freeze.get(split+'_csv_sha256'):
+            raise ValueError('Training or validation file differs from the frozen study')
+        rows = load_rows(path)
+        ids = {row['loan_id'] for row in rows}
+        if len(ids) != len(rows) or seen & ids or canonical_hash(sorted(ids)) != freeze.get(split+'_ids_sha256'):
+            raise ValueError('Frozen development identifiers changed or overlap')
+        seen.update(ids)
+    rows = load_rows(data_dir/'test.csv')
+    if seen & {row['loan_id'] for row in rows}:
+        raise ValueError('Final-test loans overlap the development cohorts')
+    return rows
 
 
 def select_and_freeze(train, validation, review, out):
@@ -145,7 +171,7 @@ def select_and_freeze(train, validation, review, out):
         n_estimators=128, max_depth=depth, min_samples_leaf=100, random_state=SEED,
         n_jobs=1, max_features='sqrt', class_weight=weight)
         for depth in (4, 8) for weight in (None, 'balanced_subsample')})
-    evaluations, calibrations, probabilities = {}, {}, {}
+    evaluations, calibrations, probabilities, private_predictions = {}, {}, {}, []
     rule_cal, cal_matched = rule_probability(cal_rows)
     rule_sel, sel_matched = rule_probability(sel_rows)
     for name, model in grid.items():
@@ -158,11 +184,19 @@ def select_and_freeze(train, validation, review, out):
         p = calibrated(raw_sel, calibration)
         cutoff = capacity_cutoff(p)
         calibrations[name], probabilities[name] = calibration, p
+        for role, rows, raw in [('calibration', cal_rows, raw_cal), ('selection', sel_rows, raw_sel)]:
+            adjusted = calibrated(raw, calibration)
+            private_predictions.extend(dict(model=name, role=role, loan_id=r['loan_id'],
+                target=r['target'], raw_probability=float(v), probability=float(q))
+                for r, v, q in zip(rows, raw, adjusted))
         evaluations[name] = dict(calibration=calibration, raw=metrics(ys, raw_sel),
             calibrated=metrics(ys, p, cutoff), matched_rule_cohort=metrics(ys[sel_matched], p[sel_matched], cutoff))
     rule_calibration = fit_calibration(yc[cal_matched], rule_cal[cal_matched])
     rule_p = calibrated(rule_sel[sel_matched], rule_calibration)
     rule_metrics = metrics(ys[sel_matched], rule_p, capacity_cutoff(rule_p))
+    private_predictions.extend(dict(model='documented-inclusive-rule', role='selection',
+        loan_id=r['loan_id'], target=r['target'], probability=float(p))
+        for r, p in zip([r for r, keep in zip(sel_rows, sel_matched) if keep], rule_p))
     prevalence = float(yt.mean())
     selected = min(grid, key=lambda n: (evaluations[n]['calibrated']['brier'], n))
     model, calibration = grid[selected], calibrations[selected]
@@ -205,6 +239,7 @@ def select_and_freeze(train, validation, review, out):
     out.mkdir(parents=True, exist_ok=True)
     save_json(out/'model.json', payload)
     save_json(out/'selection_results.json', report)
+    save_json(out/'private_candidate_predictions.json', private_predictions)
     # Loan-level predictions and IDs stay in ignored storage, never the public app.
     save_json(out/'private_validation_predictions.json', [dict(loan_id=r['loan_id'], target=r['target'], probability=float(p))
                                                         for r, p in zip(sel_rows, portable_p)])
@@ -307,8 +342,8 @@ def main():
         train, validation, review = checked_inputs(args.data/'train.csv', args.data/'validation.csv', args.review, args.access_record)
         select_and_freeze(train, validation, review, args.out)
     else:
-        frozen_model_record(args.out/'frozen_selection.json')  # Gate before reading final-test rows.
-        evaluate_test(load_rows(args.data/'test.csv'), args.out/'frozen_selection.json', args.out)
+        evaluate_test(checked_test_inputs(args.data,args.out/'frozen_selection.json'),
+                      args.out/'frozen_selection.json',args.out)
 
 
 if __name__ == '__main__':

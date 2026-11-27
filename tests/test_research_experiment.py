@@ -9,7 +9,7 @@ from resl.research_model import FORMAT, ResearchModel
 from resl.research_cohort import frozen_model_record
 try:
     import numpy as np
-    from resl.research_experiment import fit_calibration, calibrated, capacity_cutoff, metrics
+    from resl.research_experiment import fit_calibration, calibrated, capacity_cutoff, metrics, rule_probability, checked_test_inputs, sha
     MODEL_DEPENDENCIES = True
 except ImportError:
     MODEL_DEPENDENCIES = False
@@ -17,6 +17,51 @@ except ImportError:
 
 @unittest.skipUnless(MODEL_DEPENDENCIES, 'Optional model dependencies are installed in the model CI job')
 class ResearchExperimentTests(unittest.TestCase):
+    def test_final_test_files_are_bound_to_freeze_and_cannot_overlap(self):
+        import csv
+        from research_fixture import payload
+        from resl.data_checks import FEATURES
+        from resl.hazim_contract import canonical_hash
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);model=payload();model_path=root/'model.json'
+            model_path.write_text(json.dumps(model))
+            application={f:row for f,row in zip(FEATURES,[720,30,80,250000,4,360,'purchase','primary','single_family'])}
+            def write_row(split,loan):
+                path=root/f'{split}.csv'
+                with path.open('w',newline='') as sink:
+                    writer=csv.DictWriter(sink,fieldnames=['loan_id','target',*FEATURES]);writer.writeheader()
+                    writer.writerow(dict(loan_id=loan,target=0,**application))
+                return path
+            for split in ('train','validation','test'):write_row(split,split+'-invented')
+            freeze=dict(frozen=True,final_test_used=False,model_artifact=str(model_path),
+                model_file_sha256=sha(model_path),model_name=model['model_name'],
+                calibration=model['calibration'],review_cutoff=model['review_cutoff'],test_cutoff='2026-06-30')
+            for split in ('train','validation'):
+                freeze[split+'_csv_sha256']=sha(root/f'{split}.csv')
+                freeze[split+'_ids_sha256']=canonical_hash([split+'-invented'])
+            frozen=root/'freeze.json';frozen.write_text(json.dumps(freeze))
+            quality=dict(partition='test',vintage_year=2022,label_cutoff='2026-06-30',csv_sha256=sha(root/'test.csv'))
+            (root/'test_quality.json').write_text(json.dumps(quality))
+            self.assertEqual(len(checked_test_inputs(root,frozen)),1)
+            write_row('test','train-invented')
+            with self.assertRaisesRegex(ValueError,'prepared-source'):checked_test_inputs(root,frozen)
+            quality['csv_sha256']=sha(root/'test.csv');(root/'test_quality.json').write_text(json.dumps(quality))
+            with self.assertRaisesRegex(ValueError,'overlap'):checked_test_inputs(root,frozen)
+            freeze['final_test_used']=True;frozen.write_text(json.dumps(freeze))
+            (root/'test.csv').unlink()
+            with self.assertRaisesRegex(ValueError,'fresh frozen'):checked_test_inputs(root,frozen)
+
+    def test_rule_boundaries_match_the_documented_inclusive_ranking(self):
+        from resl.rule_score import score_application
+        rows = [dict(credit_score=score, dti=dti, ltv=ltv)
+                for score in (619, 620, 621, 679, 680, 681)
+                for dti in (35, 36, 37, 42, 43, 44)
+                for ltv in (79, 80, 81, 89, 90, 91)]
+        mapped, eligible = rule_probability(rows)
+        self.assertTrue(eligible.all())
+        for row, p in zip(rows, mapped):
+            self.assertAlmostEqual(p*7-.5, score_application(row)['score'])
+
     def test_sigmoid_fit_is_finite_and_monotone(self):
         p = np.linspace(.01, .8, 100)
         y = np.array([int(i % 4 == 0 or i > 80) for i in range(100)])

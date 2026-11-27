@@ -182,6 +182,12 @@ def frozen_model_record(path):
     digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
     if digest != record.get('model_file_sha256'):
         raise ValueError('Frozen model file checksum differs')
+    payload = json.loads(artifact.read_text())
+    from .research_model import ResearchModel
+    ResearchModel(payload)
+    for key in ('model_name', 'calibration', 'review_cutoff'):
+        if key not in payload or payload[key] != record.get(key):
+            raise ValueError('Frozen selection settings differ from the exact model package')
     return record
 
 
