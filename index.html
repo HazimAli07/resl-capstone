@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>RESL — Application workspace</title>
-  <link rel="stylesheet" href="./assets/app.css?v=df916734baf0"><script type="module" src="./assets/app.js?v=18d4ab597427"></script>
+  <link rel="stylesheet" href="./assets/app.css?v=372e5eda9d9b"><script type="module" src="./assets/app.js?v=f953a86ecd95"></script>
 </head>
 <body>
   <aside class="sidebar">
     <a class="brand" href="#application" aria-label="RESL home"><span class="brand-mark">R<span>›</span></span><span>RESL<span class="brand-sub">RESEARCH WORKSPACE</span></span></a>
     <div class="nav-label">WORKSPACE</div>
     <nav aria-label="Main navigation">
-      <button class="nav-item active" data-view="application"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Application<span class="nav-arrow">↗</span></button>
+      <button class="nav-item active" data-view="application"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Application</button>
       <button class="nav-item" data-view="comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Compare examples</button>
-      <button class="nav-item" data-view="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/></svg>Project progress</button>
+      <button class="nav-item" data-view="results"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/></svg>Study results</button>
       <button class="nav-item" data-view="model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v7M5 10h14M5 10v7M19 10v7"/><circle cx="12" cy="3" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>How the model works</button>
     </nav>
-    <div class="sidebar-bottom"><span class="status-dot"></span><span>GitHub-hosted demo</span><p>Team 2B · Mini demo<br>Fictional applications only</p></div>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span>GitHub-hosted demo</span><p>Team 2B · Real-data study<br>Fictional applications only</p></div>
   </aside>
 
   <main>
     <header class="topbar"><div class="breadcrumb">Workspace<span>/</span><strong id="breadcrumb-current">Application</strong></div></header>
     <div class="page-content">
-      <section id="application-view" class="view">
-        <div class="page-heading"><div><p class="eyebrow">APPLICATION REVIEW</p><h1>A clearer view of the application.</h1><p class="intro">Explore the inputs. Run the model. Understand what is ready.</p></div><span class="demo-label"><span></span>Development demo</span></div>
+      <section id="application-view" class="view"><div class="study-alert" id="study-alert" hidden></div>
+        <div class="page-heading"><div><p class="eyebrow">APPLICATION REVIEW</p><h1>A clearer view of the application.</h1><p class="intro">Explore a fictional U.S. loan using the frozen real-data research model.</p></div><span class="demo-label"><span></span>Academic research</span></div>
         <div class="scenario-strip"><span class="scenario-label">START WITH</span><div class="scenario-options" id="scenario-options" role="group" aria-label="Choose a fictional scenario"><button class="scenario active" data-scenario="Purchase example">Purchase</button><button class="scenario" data-scenario="Refinance example">Refinance</button><button class="scenario" data-scenario="Missing credit score">Missing information</button></div><button id="reset-inputs" class="text-button">↺ Reset</button></div>
 
         <div class="workspace">
@@ -45,43 +45,52 @@
             </div></div>
             <p class="field-note"><span>i</span> Leave a numeric field blank to explore missing-value handling.</p>
             <p class="form-error" id="form-error" role="alert" hidden></p>
-            <div class="form-actions"><button class="primary-button" id="run-button" type="submit">Review application <span>→</span></button><span class="privacy-note"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V4a3 3 0 0 1 6 0v3"/></svg>Inputs stay in your browser</span></div>
+            <div class="form-actions"><button class="primary-button" id="run-button" type="submit">Calculate estimate</button><span class="privacy-note"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V4a3 3 0 0 1 6 0v3"/></svg>Inputs stay in your browser</span></div>
           </form>
 
           <aside class="output-panel" aria-label="Model output">
             <div class="output-heading"><span class="eyebrow">MODEL OUTPUT</span><span id="result-state" class="result-state">Awaiting review</span></div>
-            <div class="score-line" aria-live="polite"><span id="score">—</span><span class="score-unit">/ 100</span></div>
-            <h2 class="score-label">Illustrative risk signal</h2>
-            <div class="score-track"><span id="score-fill"></span></div><div class="scale-labels"><span>0 · Lower signal</span><span>100 · Higher signal</span></div>
-            <p class="score-description">A working preview from a synthetic-trained model.<br>This is not a validated mortgage-default probability.</p>
-            <dl class="result-details"><div><dt>Inputs checked</dt><dd id="checked-count">—</dd></div><div><dt>Missing values</dt><dd id="missing-count">—</dd></div><div><dt>Saved model</dt><dd><span class="verified-dot"></span>Verified fixture</dd></div><div><dt>Real-data accuracy</dt><dd>Not measured yet</dd></div><div><dt>Lending decision</dt><dd>Not generated</dd></div></dl>
-            <p id="missing-note" class="missing-note" hidden></p>
-            <button id="download-result" class="text-button download-link" disabled>Download submitted summary <span>↓</span></button>
-            <div class="pipeline"><span class="eyebrow">BEHIND THE RESULT</span><ol><li><span>01</span>Validate nine origination inputs</li><li><span>02</span>Apply frozen preprocessing</li><li><span>03</span>Run the saved forest in your browser</li></ol></div>
+            <div class="score-line" aria-live="polite"><span id="score">—</span><span class="score-unit">%</span></div>
+            <h2 class="score-label">Research model estimate</h2>
+            <div class="score-track"><span id="score-fill"></span></div><div class="scale-labels"><span>0%</span><span>100%</span></div>
+            <p class="score-description">Validation-adjusted estimate. The later test shows substantial overestimation. This is not a reliable individual default probability.</p>
+            <dl class="result-details"><div><dt>Inputs checked</dt><dd id="checked-count">—</dd></div><div><dt>Missing values</dt><dd id="missing-count">—</dd></div><div><dt>Saved model</dt><dd><span id="saved-model-name">Frozen model</span></dd></div><div><dt>Research review cutoff</dt><dd id="review-cutoff">—</dd></div><div><dt>Review priority</dt><dd id="priority">—</dd></div></dl>
+            <p id="missing-note" class="missing-note" hidden></p><p id="range-note" class="missing-note" hidden></p><div class="association-block" id="association-block" hidden><h3>Model associations</h3><ul id="associations"></ul><p>Compared with training-average numeric inputs and a primary-home purchase in a single-family property. These are not causal effects or lending recommendations.</p></div>
+            <button id="download-result" class="text-button download-link" disabled>Download research summary</button>
+            <div class="pipeline"><span class="eyebrow">BEHIND THE RESULT</span><ol><li><span>01</span>Validate nine origination inputs</li><li><span>02</span>Apply frozen preprocessing</li><li><span>03</span>Run the frozen model and calibration</li></ol></div>
           </aside>
         </div>
         <footer class="page-footer"><span>Research support, with a human in the loop.</span><span>No approval, rejection or pricing decisions.</span></footer>
       </section>
 
       <section id="comparison-view" class="view" hidden>
-        <div class="page-heading"><div><p class="eyebrow">MODEL EXPLORATION</p><h1>Three cases. One saved model.</h1><p class="intro">Compare fictional applications using the same verified development package.</p></div><span class="demo-label"><span></span>Synthetic examples</span></div>
-        <div class="comparison-header"><h2>Example comparison</h2><span>ILLUSTRATIVE SCORES · NOT RISK BANDS</span></div>
-        <div class="table-scroll"><table class="comparison-table"><thead><tr><th>Fictional application</th><th>Credit score</th><th>DTI</th><th>LTV</th><th>Demo signal / 100</th><th></th></tr></thead><tbody id="comparison-body"></tbody></table></div>
-        <p class="comparison-note">Each case differs in several inputs. Score differences are not causal feature explanations or validated lending recommendations.</p>
-        <div class="editorial-note"><span class="eyebrow">WHY THIS MATTERS</span><h2>A repeatable flow, from inputs to output.</h2><p>Each example uses the same input checks, saved preprocessing and forest. The interface is working; evaluating performance on the accepted mortgage cohort is the next research step.</p></div>
+        <div class="page-heading"><div><p class="eyebrow">MODEL EXPLORATION</p><h1>Three cases. One saved model.</h1><p class="intro">Compare fictional applications using the same frozen research package.</p></div><span class="demo-label"><span></span>Fictional examples</span></div>
+        <div class="comparison-header"><h2>Example comparison</h2><span>RESEARCH OUTPUTS · FICTIONAL INPUTS</span></div>
+        <div class="table-scroll"><table class="comparison-table"><thead><tr><th>Fictional application</th><th>Credit score</th><th>DTI</th><th>LTV</th><th>Estimated event rate</th><th></th></tr></thead><tbody id="comparison-body"></tbody></table></div>
+        <p class="comparison-note">Each case differs in several inputs. Differences are model associations. They are not causal explanations or lending recommendations.</p>
+        <div class="editorial-note"><span class="eyebrow">WHY THIS MATTERS</span><h2>A repeatable flow, from inputs to output.</h2><p>Each example uses the same frozen input checks, training-fitted preprocessing, logistic model and validation-fitted calibration. The study results show how this package performed on a later, untouched vintage.</p></div>
       </section>
 
-      <section id="progress-view" class="view" hidden>
-        <div class="page-heading"><div><p class="eyebrow">PROJECT PROGRESS</p><h1>Built to demonstrate. Ready to evolve.</h1><p class="intro">A clear separation between working software and the remaining research.</p></div></div>
-        <div class="progress-layout"><div class="milestones"><article><span class="milestone-number complete">01</span><div><span class="milestone-status">IMPLEMENTED & MERGED</span><h2>Source acquisition & reader</h2><p>Access records, archive integrity checks and streaming source-file profiling are in the repository. Licensed loan records remain outside public GitHub.</p></div></article><article><span class="milestone-number complete">02</span><div><span class="milestone-status">WORKING IN THIS DEMO</span><h2>The application flow</h2><p>Nine input fields, validation, a verified saved development model, local inference and explicit missing-data handling.</p></div></article><article><span class="milestone-number">03</span><div><span class="milestone-status pending">NEXT RESEARCH STEP</span><h2>Actual mortgage evaluation</h2><p>Finalize timing, dates, labels and splits. Compare candidates on common validation loans, calibrate the selected model and evaluate the untouched final test.</p></div></article></div><aside class="scope-note"><span class="eyebrow">TODAY'S SCOPE</span><h2>Demonstrate the workflow.<br>Keep the claims precise.</h2><p>The bundled forest was trained on invented software fixtures. This app does not access the licensed source files and makes no lending decision.</p><a href="https://github.com/HazimAli07/resl-capstone" target="_blank" rel="noreferrer">View project repository ↗</a></aside></div>
+      <section id="results-view" class="view" hidden>
+        <div class="page-heading"><div><p class="eyebrow">HELD-OUT EVALUATION</p><h1>The evidence behind the model.</h1><p class="intro">2022 vintage. Frozen settings. No tuning after the test.</p></div><span class="demo-label">Evaluated November 27, 2026</span></div>
+        <div class="metric-strip" id="metric-strip"></div>
+        <div class="results-editorial"><div><h2>Ranking and probability are different questions.</h2><p id="test-interpretation"></p></div><p id="calibration-interpretation" class="study-callout"></p></div>
+        <div class="figure-grid"><figure><figcaption>Ranking performance <span>ROC curve · untouched 2022 test</span></figcaption><div id="roc-chart" class="study-chart"></div></figure><figure><figcaption>Calibration across ten groups <span>Estimated rate and observed outcome rate</span></figcaption><div id="calibration-chart" class="study-chart"></div></figure></div>
+        <h2 class="table-title">Follow-up determines which loans can be evaluated</h2>
+        <div class="table-scroll"><table class="comparison-table"><thead><tr><th>Vintage / role</th><th>Source loans</th><th>Observed outcomes</th><th>Events</th><th>Event rate</th><th>Censored / excluded</th></tr></thead><tbody id="cohort-body"></tbody></table></div>
+        <p class="comparison-note">Rates are conditional on usable observed outcomes. Early payoff, incomplete monthly histories and calendar exceptions change the population. Do not compare these rates as a causal time trend.</p>
+        <h2 class="table-title">Seven fixed candidates, one validation selection rule</h2>
+        <div class="table-scroll"><table class="comparison-table"><thead><tr><th>Candidate</th><th>Validation Brier</th><th>ROC AUC</th><th>Average precision</th></tr></thead><tbody id="candidate-body"></tbody></table></div>
+        <p class="comparison-note">Lower Brier is better. Selection uses later validation loans only; early validation loans fit calibration. The final-test results were not used to choose the model.</p>
+        <div class="editorial-note"><span class="eyebrow">SCOPE & LIMITATIONS</span><h2>A working research tool, with a defined boundary.</h2><p>U.S. Freddie Mac samples and corrected historical records. This is not a point-in-time underwriting backtest. Protected-attribute fairness has not been established. No approval, rejection or pricing decisions. Use fictional inputs only.</p><p>Licensed records and per-loan results stay private. The public app contains a derived model and aggregate academic results. Commercial distribution requires a separate data-rights review.</p><a href="https://github.com/HazimAli07/resl-capstone/tree/hazim/real-data-d3" target="_blank" rel="noreferrer">Study code and protocol</a></div>
       </section>
       <section id="model-view" class="view" hidden>
-        <div class="page-heading"><div><p class="eyebrow">THE MODEL, EXPLAINED</p><h1>Many small trees. One combined output.</h1><p class="intro">The demo uses a random forest. Here is what that means in plain language.</p></div></div>
-        <div class="model-explanation"><article><span class="eyebrow">01 · WHAT GOES IN</span><h2>Nine pieces of loan information.</h2><p>Credit score, debt-to-income, loan-to-value, original loan amount, interest rate, term, purpose, occupancy and property type. Future repayment information is kept out of these inputs.</p><p>Debt-to-income compares debt payments with income. Loan-to-value compares the loan amount with the property value.</p></article><article><span class="eyebrow">02 · HOW IT CALCULATES</span><h2><span id="model-tree-count">—</span> small decision trees.</h2><p>A tree follows learned questions about the inputs until it reaches an output. The forest runs all its trees, averages their outputs, then multiplies that average by 100 for the displayed signal.</p><p id="model-math" class="model-math"></p></article><article><span class="eyebrow">03 · WHAT IT MEANS TODAY</span><h2>A working calculation, still a development model.</h2><p>This saved forest was trained on <strong><span id="model-training-count">—</span> fictional loans</strong>. A lower signal means a smaller model output for the fictional example. It is not a credit score, an accuracy percentage or a measured chance of default.</p><p>The real-data model still needs accepted timing, labels and splits, then training and evaluation on mortgage records. Real-mortgage accuracy has not been measured yet.</p></article></div>
-        <div class="editorial-note"><span class="eyebrow">THE RESEARCH GOAL</span><h2>Study future mortgage problems using earlier information.</h2><p>The proposed research target is serious delinquency, foreclosure or REO within a 24-month window. The source date and outcome rules still need acceptance before real-data experiments. The app supports research and human review; it does not approve or reject a loan.</p></div>
+        <div class="page-heading"><div><p class="eyebrow">THE MODEL, EXPLAINED</p><h1>Earlier inputs. Later outcomes.</h1><p class="intro">A regularized logistic model studies associations between nine origination inputs and future payment problems.</p></div></div>
+        <div class="model-explanation"><article><span class="eyebrow">INPUTS</span><h2>Nine pieces of loan information.</h2><p>Credit score, debt-to-income, loan-to-value, original balance in USD, annual rate, term, purpose, occupancy and property type. Future repayment information creates the outcome; it never enters the predictors.</p><p>Missing numeric inputs use the training median and a missingness flag. Unusual inputs are identified against the training ranges.</p></article><article><span class="eyebrow">CALCULATION</span><h2>Learned associations, then calibration.</h2><p>The model combines the inputs with weights learned from 38,914 training loans. Regularization limits the fitted weights. A sigmoid converts the combined value into a model estimate; a separate validation subset fits calibration.</p><p>The selected model is L2 logistic regression, C=0.1. The same saved package calculates in this browser.</p></article><article><span class="eyebrow">MEANING</span><h2>A smaller percentage means a lower model estimate.</h2><p>It estimates a serious payment problem within 24 scheduled payment months, conditional on the study's observed-outcome cohort. It is not an accuracy percentage or a credit score.</p><p>A 90-plus-day delinquency, REO acquisition or distressed termination is an event. Early payoffs and incomplete follow-up are censored.</p></article></div>
+        <div class="study-timeline"><article><span>2016</span><h3>Learn</h3><p>Fit preprocessing and model candidates on training loans only.</p></article><article><span>2019</span><h3>Calibrate & select</h3><p>Early loans fit calibration. Later loans compare seven candidates and freeze the review cutoff.</p></article><article><span>2022</span><h3>Test once</h3><p>Evaluate the frozen package on a separate later vintage, without changing its settings.</p></article></div>
+        <div class="editorial-note"><span class="eyebrow">READING THE RESULTS</span><h2>Ranking quality does not guarantee reliable percentages.</h2><p>ROC AUC measures how well events rank above non-events. Brier score measures probability error; lower is better. Average precision is useful when events are rare. Calibration compares estimated and observed event rates. Review precision and recall describe the tradeoff at the frozen research cutoff.</p></div>
       </section>
     </div>
   </main>
-
 </body>
 </html>
