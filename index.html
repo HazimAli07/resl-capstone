@@ -2,28 +2,65 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>RESL — Mortgage Intelligence</title>
-  <link rel="stylesheet" href="./assets/app.css?v=e57a7ba21abc"><script type="module" src="./assets/app.js?v=2dcc17089c96"></script>
+  <meta name="theme-color" content="#0b0d0d">
+  <meta name="description" content="Explore mortgage risk through real Freddie Mac data, transparent models and measured evidence. A private-in-browser academic research workspace.">
+  <title>RESL — A clearer view of mortgage risk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0d'/%3E%3Cpath d='M12 31 32 12 52 31M19 27v25h26V27M28 52V36h8v16' fill='none' stroke='%23d9b978' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/app.css?v=359f4e2d76a8"><script type="module" src="./assets/app.js?v=f394cfe5ee4b"></script>
 </head>
-<body>
-  <aside class="sidebar">
-    <a class="brand" href="#application" aria-label="RESL home"><span class="brand-mark">R<span>›</span></span><span>RESL<span class="brand-sub">MORTGAGE INTELLIGENCE</span></span></a>
-    <div class="nav-label">INTELLIGENCE WORKSPACE</div>
-    <nav aria-label="Main navigation">
-      <button class="nav-item active" data-view="application"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Assessment</button>
-      <button class="nav-item" data-view="comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Scenarios</button>
-      <button class="nav-item" data-view="results"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/></svg>Model performance</button>
-      <button class="nav-item" data-view="model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v7M5 10h14M5 10v7M19 10v7"/><circle cx="12" cy="3" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>Methodology</button>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="RESL home"><svg class="brand-symbol" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 22 22 5l18 17M10 18v21h24V18M19 39V25h7v14"/><path d="M5 39h34"/></svg><span>RESL<span class="brand-sub">MORTGAGE INTELLIGENCE</span></span></a>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span></button>
+    <nav id="primary-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="home" aria-current="page">Overview</button>
+      <button class="nav-item" data-view="application">Workspace</button>
+      <button class="nav-item" data-view="comparison">Scenarios</button>
+      <button class="nav-item" data-view="results">Performance</button>
+      <button class="nav-item" data-view="model">Methodology</button>
     </nav>
-    <div class="sidebar-bottom"><span class="sidebar-caption">MODEL RELEASE</span><strong>RESL / 01</strong><p>Freddie Mac source data<br>Frozen November 2026</p><a href="https://github.com/HazimAli07/resl-capstone/tree/hazim/real-data-d3" target="_blank" rel="noreferrer">View repository</a></div>
-  </aside>
-
-  <main>
-    <header class="topbar"><div class="breadcrumb">RESL<span>/</span><strong id="breadcrumb-current">Assessment</strong></div><div class="release-label"><span></span>REAL-DATA MODEL <i>01</i></div></header>
+    <a class="header-source" href="https://github.com/HazimAli07/resl-capstone" target="_blank" rel="noreferrer">Explore the source<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4H4v12h12v-3M10 4h6v6M9 11l7-7"/></svg></a>
+  </header>
+  <main id="main-content" tabindex="-1">
     <div class="page-content">
-      <section id="application-view" class="view">
+      <section id="home-view" class="view home-view" aria-labelledby="hero-heading">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow hero-reveal">A NEW PERSPECTIVE ON MORTGAGE RISK</p>
+            <h1 id="hero-heading" class="hero-reveal">See beyond<br>the numbers<span class="gold-period">.</span><br><em>Find clarity.</em></h1>
+            <p class="hero-description hero-reveal">Real mortgage data. Transparent modelling.<br>A considered view of risk, from the first input<br class="desktop-break"> to the evidence behind it.</p>
+            <div class="hero-actions hero-reveal"><button class="primary-button hero-cta" data-view="application">Enter the workspace</button><button class="quiet-button" data-view="results">Explore the evidence</button></div>
+            <p class="hero-scope hero-reveal"><span class="scope-line"></span>Noncommercial research. No lending decisions.</p>
+          </div>
+          <div class="hero-art" id="hero-art">
+            <div class="art-halo" aria-hidden="true"></div><div class="art-grid" aria-hidden="true"></div>
+            <canvas id="architecture" tabindex="0" role="img" aria-label="Interactive three-dimensional architectural sculpture. Drag or use the left and right arrow keys to rotate. This visual does not represent model results."></canvas>
+            <div class="art-fallback" id="art-fallback" hidden aria-hidden="true"><div class="fallback-house"><span></span></div></div>
+            <div class="art-label art-label-top"><span class="hairline"></span><span>BUILT ON REAL DATA</span></div>
+            <div class="art-caption"><span>Perspective changes everything.</span><span class="art-instruction">DRAG TO EXPLORE</span></div>
+            <button id="motion-toggle" class="motion-toggle" aria-label="Pause animation" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4v8M11 4v8"/></svg><span>Pause motion</span></button>
+          </div>
+          <div class="hero-bottom"><span>FREDDIE MAC · STANDARD MORTGAGE SAMPLES</span><span>RESEARCH RELEASE / NOVEMBER 2026</span></div>
+        </div>
+        <div class="evidence-band reveal">
+          <div class="band-intro"><span class="eyebrow">SUBSTANCE, BEHIND THE SURFACE</span><p>Grounded in records.<br>Measured on what comes next.</p></div>
+          <div class="evidence-stat"><strong data-count="38914">38,914</strong><span>Real training loans</span></div>
+          <div class="evidence-stat"><strong data-count="44882">44,882</strong><span>Held-out test loans</span></div>
+          <div class="evidence-stat"><strong>0.752</strong><span>Test ROC AUC · ranking measure</span></div>
+        </div>
+        <div class="home-story reveal"><div><span class="eyebrow">A CLEARER WAY TO EXPLORE</span><h2>Complex data.<br><em>Considered experience.</em></h2></div><p>Move from a loan profile to an interpretable model estimate. Then look beyond the output: inspect the study, compare scenarios and understand where the model falls short.</p></div>
+        <div class="principles">
+          <article class="reveal"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 11h26M7 20h26M7 29h26"/><circle cx="14" cy="11" r="3"/><circle cx="26" cy="20" r="3"/><circle cx="18" cy="29" r="3"/></svg><h3>Your inputs. One clear view.</h3><p>Nine loan attributes, with missing information and unusual values brought into view. Calculations stay in your browser.</p><button class="text-button" data-view="application">Explore the workspace</button></article>
+          <article class="reveal"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M10 24V14M20 24V7M30 24V18"/><circle cx="10" cy="11" r="2"/><circle cx="30" cy="15" r="2"/></svg><h3>Evidence you can inspect.</h3><p>Training, validation and later-vintage testing remain separate. Actual results sit alongside the limitations they reveal.</p><button class="text-button" data-view="results">Read the performance</button></article>
+          <article class="reveal"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 5 13 6v10c0 7-13 14-13 14S7 28 7 21V11zM14 20l4 4 8-9"/></svg><h3>Transparency, by design.</h3><p>The later test exposed a calibration gap. Estimates are research outputs, not reliable individual default probabilities.</p><button class="text-button" data-view="model">Understand the model</button></article>
+        </div>
+        <div class="closing-line reveal"><h2>A different perspective.<br><em>The same commitment to evidence.</em></h2><button class="primary-button" data-view="application">Explore RESL</button></div>
+      </section>
+      <div class="workspace-context" id="workspace-context" hidden><span>INTELLIGENCE WORKSPACE</span><span id="breadcrumb-current">Assessment</span><span>FROZEN RESEARCH MODEL · 2026</span></div>
+      <section id="application-view" class="view" hidden>
         <div class="page-heading"><div><p class="eyebrow">RESIDENTIAL LENDING INTELLIGENCE</p><h1>Mortgage risk assessment<span class="gold-period">.</span></h1><p class="intro">A considered view of the inputs, the model and the evidence.</p></div><div class="heading-metrics"><div><span>TEST ROC AUC</span><strong>0.752</strong></div><div><span>TESTED LOANS</span><strong>44,882</strong></div></div></div><div class="data-provenance"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg><div><strong>Trained on real Freddie Mac mortgage data</strong><span>38,914 training loans · 2019 validation · Independent 2022 test vintage</span></div><span class="provenance-tag">SOURCE VERIFIED</span></div><div class="study-alert" id="study-alert" hidden></div>
-        <div class="scenario-strip"><span class="scenario-label">EXAMPLE SCENARIOS</span><div class="scenario-options" id="scenario-options" role="group" aria-label="Choose an illustrative scenario"><button class="scenario active" data-scenario="Purchase example">Purchase</button><button class="scenario" data-scenario="Refinance example">Refinance</button><button class="scenario" data-scenario="Missing credit score">Missing information</button></div><button id="reset-inputs" class="text-button">↺ Reset</button></div>
+        <div class="scenario-strip"><span class="scenario-label">EXAMPLE SCENARIOS</span><div class="scenario-options" id="scenario-options" role="group" aria-label="Choose an illustrative scenario"><button class="scenario active" data-scenario="Purchase example">Purchase</button><button class="scenario" data-scenario="Refinance example">Refinance</button><button class="scenario" data-scenario="Missing credit score">Missing information</button></div><button id="reset-inputs" class="text-button">Reset profile</button></div>
 
         <div class="workspace">
           <form id="application-form" novalidate>
@@ -82,7 +119,7 @@
         <h2 class="table-title">Seven fixed candidates, one validation selection rule</h2>
         <div class="table-scroll"><table class="comparison-table"><thead><tr><th>Candidate</th><th>Validation Brier</th><th>ROC AUC</th><th>Average precision</th></tr></thead><tbody id="candidate-body"></tbody></table></div>
         <p class="comparison-note">Lower Brier is better. Selection uses later validation loans only; early validation loans fit calibration. The final-test results were not used to choose the model.</p>
-        <div class="editorial-note"><span class="eyebrow">SCOPE & LIMITATIONS</span><h2>A working research tool, with a defined boundary.</h2><p>U.S. Freddie Mac samples and corrected historical records. This is not a point-in-time underwriting backtest. Protected-attribute fairness has not been established. No approval, rejection or pricing decisions. Use fictional inputs only.</p><p>Licensed records and per-loan results stay private. The public app contains a derived model and aggregate academic results. Commercial distribution requires a separate data-rights review.</p><a href="https://github.com/HazimAli07/resl-capstone/tree/hazim/real-data-d3" target="_blank" rel="noreferrer">Study code and protocol</a></div>
+        <div class="editorial-note"><span class="eyebrow">SCOPE & LIMITATIONS</span><h2>A working research tool, with a defined boundary.</h2><p>U.S. Freddie Mac samples and corrected historical records. This is not a point-in-time underwriting backtest. Protected-attribute fairness has not been established. No approval, rejection or pricing decisions. Use fictional inputs only.</p><p>Licensed records and per-loan results stay private. The public app contains a derived model and aggregate academic results. Commercial distribution requires a separate data-rights review.</p><a href="https://github.com/HazimAli07/resl-capstone/tree/main" target="_blank" rel="noreferrer">Study code and protocol</a></div>
       </section>
       <section id="model-view" class="view" hidden>
         <div class="page-heading"><div><p class="eyebrow">THE MODEL, EXPLAINED</p><h1>Model methodology<span class="gold-period">.</span></h1><p class="intro">A regularized logistic model studies associations between nine origination inputs and future payment problems.</p></div></div>
@@ -92,5 +129,7 @@
       </section>
     </div>
   </main>
+  <footer class="site-footer"><a class="footer-wordmark" href="#home" data-view="home">RESL<span>MORTGAGE INTELLIGENCE</span></a><div><p>Real records. Invented examples. Transparent limits.</p><span>U.S. mortgage research · No approval, rejection or pricing decisions.</span></div><a href="https://github.com/HazimAli07/resl-capstone" target="_blank" rel="noreferrer">Source & study</a></footer>
+  <noscript><p class="noscript-note">JavaScript is needed for interactive assessments. The source and study documentation are available on GitHub.</p></noscript>
 </body>
 </html>
