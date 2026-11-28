@@ -203,15 +203,7 @@ function startArchitecture(){
   const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const unit=a=>{const d=Math.hypot(...a)||1;return a.map(v=>v/d);};
   function tri(a,b,c,color,metal=1){const n=unit(cross(sub(b,a),sub(c,a)));for(const p of[a,b,c])mesh.push(...p,...n,...color,metal);}
-  function quad(a,b,c,d,color,metal=1){
-    const nx=context && color!==gold && color!==pale?Math.ceil(Math.hypot(...sub(b,a))/.55):1;
-    const ny=context && color!==gold && color!==pale?Math.ceil(Math.hypot(...sub(d,a))/.55):1;
-    const point=(u,v)=>a.map((n,i)=>(1-v)*((1-u)*n+u*b[i])+v*((1-u)*d[i]+u*c[i]));
-    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
-      const p=point(i/nx,j/ny),q=point((i+1)/nx,j/ny),r=point((i+1)/nx,(j+1)/ny),s=point(i/nx,(j+1)/ny);
-      tri(p,q,r,color,metal);tri(p,r,s,color,metal);
-    }
-  }
+  function quad(a,b,c,d,color,metal=1){tri(a,b,c,color,metal);tri(a,c,d,color,metal);}
   function box(x,y,z,w,h,d,color,metal=.2){
     const v=[[-w/2,-h/2,-d/2],[w/2,-h/2,-d/2],[w/2,h/2,-d/2],[-w/2,h/2,-d/2],[-w/2,-h/2,d/2],[w/2,-h/2,d/2],[w/2,h/2,d/2],[-w/2,h/2,d/2]].map(p=>[p[0]+x,p[1]+y,p[2]+z]);
     for(const q of[[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]])quad(...q.map(i=>v[i]),color,metal);
@@ -291,14 +283,12 @@ function startArchitecture(){
   const cz=unit(sub(eye,target)),cx=unit(cross([0,1,0],cz)),cy=cross(cz,cx);
   const dot=(a,b)=>a.reduce((v,n,i)=>v+n*b[i],0);
   const rotate=(p,m,position=true)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+(position?m[13]:0),m[2]*p[0]+m[6]*p[1]+m[10]*p[2]];
+  let frameImage,zBuffer;
   function drawSoftware(matrix){
     const width=canvas.width,height=canvas.height,f=height/(2*Math.tan(.65/2));
+    if(!frameImage || frameImage.width!==width || frameImage.height!==height){frameImage=context.createImageData(width,height);zBuffer=new Float32Array(width*height);}
+    const pixels=frameImage.data;pixels.fill(0);zBuffer.fill(0);
     const project=p=>{const relative=sub(p,eye),depth=-dot(cz,relative);return[width/2+dot(cx,relative)*f/depth,height/2-dot(cy,relative)*f/depth,depth];};
-    context.clearRect(0,0,width,height);
-    const shadow=project([0,-.72,0]);
-    context.save();context.translate(shadow[0],shadow[1]);context.scale(1,.28);
-    const gradient=context.createRadialGradient(0,0,0,0,0,width*.37);gradient.addColorStop(0,'rgba(0,0,0,.6)');gradient.addColorStop(1,'rgba(0,0,0,0)');context.fillStyle=gradient;context.beginPath();context.arc(0,0,width*.37,0,Math.PI*2);context.fill();context.restore();
-    const faces=[];
     for(const t of triangles){
       const world=t.points.map(p=>rotate(p,matrix)),normal=rotate(t.normal,matrix,false);
       const center=world[0].map((v,i)=>(v+world[1][i]+world[2][i])/3),view=unit(sub(eye,center));
@@ -308,11 +298,26 @@ function startArchitecture(){
       const diffuse=Math.max(0,dot(normal,light)),back=Math.max(0,dot(normal,rim));
       const half=unit(light.map((v,i)=>v+view[i])),spec=Math.pow(Math.max(0,dot(normal,half)),32);
       const fresnel=Math.pow(1-Math.max(0,dot(normal,view)),3);
-      const colors=t.color.map((v,i)=>{const shine=t.metal?[1,.87,.57][i]:[.62,.75,.69][i];return Math.min(255,Math.round(255*Math.pow(v*(.38+diffuse*.8+back*.26)+shine*(spec*.72+fresnel*.19),.86)));});
-      faces.push({points,depth:points.reduce((sum,p)=>sum+p[2],0)/3,color:`rgb(${colors.join(',')})`});
+      const color=t.color.map((v,i)=>{const shine=t.metal?[1,.87,.57][i]:[.62,.75,.69][i];return Math.min(255,Math.round(255*Math.pow(v*(.38+diffuse*.8+back*.26)+shine*(spec*.72+fresnel*.19),.86)));});
+      const [a,b,c]=points,den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);
+      if(Math.abs(den)<.001)continue;
+      const minX=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),maxX=Math.min(width-1,Math.ceil(Math.max(a[0],b[0],c[0])));
+      const minY=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),maxY=Math.min(height-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+      const dx0=(b[1]-c[1])/den,dx1=(c[1]-a[1])/den,za=1/a[2],zb=1/b[2],zc=1/c[2];
+      for(let y=minY;y<=maxY;y++){
+        let w0=((b[1]-c[1])*(minX+.5-c[0])+(c[0]-b[0])*(y+.5-c[1]))/den;
+        let w1=((c[1]-a[1])*(minX+.5-c[0])+(a[0]-c[0])*(y+.5-c[1]))/den;
+        for(let x=minX;x<=maxX;x++,w0+=dx0,w1+=dx1){
+          const w2=1-w0-w1;if(w0<-.00001||w1<-.00001||w2<-.00001)continue;
+          const depth=w0*za+w1*zb+w2*zc,index=y*width+x;
+          if(depth<=zBuffer[index])continue;
+          zBuffer[index]=depth;const pixel=index*4;pixels[pixel]=color[0];pixels[pixel+1]=color[1];pixels[pixel+2]=color[2];pixels[pixel+3]=255;
+        }
+      }
     }
-    faces.sort((a,b)=>b.depth-a.depth);context.lineJoin='round';context.lineWidth=.4;
-    for(const face of faces){context.beginPath();context.moveTo(face.points[0][0],face.points[0][1]);context.lineTo(face.points[1][0],face.points[1][1]);context.lineTo(face.points[2][0],face.points[2][1]);context.closePath();context.fillStyle=face.color;context.strokeStyle=face.color;context.fill();context.stroke();}
+    context.putImageData(frameImage,0,0);
+    const shadow=project([0,-.72,0]);context.save();context.globalCompositeOperation='destination-over';context.translate(shadow[0],shadow[1]);context.scale(1,.28);
+    const gradient=context.createRadialGradient(0,0,0,0,0,width*.37);gradient.addColorStop(0,'rgba(0,0,0,.6)');gradient.addColorStop(1,'rgba(0,0,0,0)');context.fillStyle=gradient;context.beginPath();context.arc(0,0,width*.37,0,Math.PI*2);context.fill();context.restore();
   }
   let yaw=-.14,targetYaw=-.14,pitch=0,targetPitch=0,dragging=false,lastX=0,frame=0,lastTime=0,lastPaint=0,elapsed=0,inView=true;
   if(gl){gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);}
@@ -335,7 +340,7 @@ function startArchitecture(){
   function requestDraw(){if(!frame)frame=requestAnimationFrame(draw);}
   function resize(){
     const bounds=canvas.getBoundingClientRect();if(!bounds.width||!bounds.height)return;
-    const ratio=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.round(bounds.width*ratio);canvas.height=Math.round(bounds.height*ratio);
+    const ratio=Math.min(devicePixelRatio||1,gl?1.7:1);canvas.width=Math.round(bounds.width*ratio);canvas.height=Math.round(bounds.height*ratio);
     if(gl){gl.viewport(0,0,canvas.width,canvas.height);gl.uniformMatrix4fv(viewUniform,false,camera(bounds.width/bounds.height));}
     requestDraw();
   }
