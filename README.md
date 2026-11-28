@@ -61,7 +61,7 @@ The documented rules baseline uses inclusive thresholds. A post-test audit corre
 
 ## Application and verification
 
-The black-and-gold interface includes editable illustrative scenarios, strict input checks, missing-value feedback, model associations, example comparison, held-out performance and methodology. GitHub Pages hosts the app; calculation runs in the visitor's browser without a laptop server. Source lives in `resl/research_web/`.
+The black-and-gold website opens with an interactive 3D architectural scene, animated transitions and an editorial overview. The responsive workspace includes editable illustrative scenarios, strict input checks, missing-value feedback, model associations, example comparison, held-out performance and methodology. Motion can be paused; reduced-motion preferences are respected. The decorative scene uses WebGL with a perspective-rendered Canvas fallback and never changes the model output. GitHub Pages hosts the app; calculation runs in the visitor's browser without a laptop server. Source lives in `resl/research_web/`.
 
 Python and browser inference matched across all 49,960 normalized test applications, with maximum absolute difference 2.22e-16. Regression tests cover outcome endpoints, source codes, missingness, chronology, calibration, cutoff ties, package integrity and inference parity. Software tests and predictive performance are reported separately.
 
