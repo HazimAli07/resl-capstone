@@ -535,6 +535,67 @@ dialog .current{border-color:var(--lime);color:var(--lime)}
 :fullscreen .viewport{inset:0}
 :fullscreen .controls{opacity:0;transition:opacity .2s ease}
 :fullscreen .controls:hover,:fullscreen .controls:focus-within{opacity:1}
+.tech-split{margin-top:40px;display:grid;grid-template-columns:1fr 1.04fr;gap:75px}
+.tech-copy{border-left:1px solid var(--line);padding:10px 0 0 35px;gap:24px}
+.tech-copy h3{margin-bottom:8px}.tech-split .note.baseline{margin-top:22px}
+.freeze-track{margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:2px solid #718046}
+.freeze-track article{position:relative;padding:24px 11px 0 0}
+.freeze-track article:before{position:absolute;top:-7px;left:0;width:12px;height:12px;background:var(--lime);border-radius:50%;content:""}
+.freeze-track b{font:600 62px/1 var(--display);letter-spacing:-.075em;color:var(--lime);display:block;margin:21px 0 14px}
+.freeze-track h3{font-size:28px;margin-bottom:9px}
+.freeze-track p,.trace-grid p{font-size:21px;color:var(--dim)}
+.hashline{border-top:1px solid var(--line);margin-top:49px;padding-top:20px;display:grid;grid-template-columns:325px 1fr;gap:15px;font-size:18px;color:var(--dim);align-items:baseline}
+.hashline code{font:18px var(--mono);color:var(--lav);overflow-wrap:anywhere}
+.trace-grid{display:grid;grid-template-columns:1fr 1fr 1.06fr;gap:37px;margin-top:57px}
+.trace-grid article{border-top:1px solid var(--line);padding-top:20px}
+.trace-grid .formula{font-size:49px;margin:18px 0}
+.trace-grid h3{font-size:27px;margin:7px 0 14px}
+.trace-grid .baseline{margin-top:19px}
+.chart-layout figure{height:547px}
+.chart-layout .chart-caption{bottom:20px}
+.inline-slider{position:absolute;left:70px;bottom:-12px;display:flex;align-items:center;gap:13px;font:14px var(--mono);color:var(--dim)}
+input[type=range]{accent-color:var(--lime);cursor:pointer}
+.inline-slider input{width:245px}
+.chart-layout aside .big{font-size:68px}
+.chart-layout aside hr{margin:16px 0}
+.calib aside .big{font-size:62px}
+.chart-layout aside .readout{margin-top:13px;padding-top:12px}
+#ranking,#calibration{cursor:crosshair}
+.policy-layout{display:grid;grid-template-columns:430px 1fr;gap:52px;margin-top:47px}
+.policy-layout .big,.whatif .big{font-size:105px;margin:18px 0}
+.policy-layout .control-row{display:flex;gap:8px;margin-bottom:16px}
+.policy-selector input{width:95%;margin:10px 0}
+.policy-layout aside h3{margin:0 0 14px}
+.policy-layout aside p{margin-top:21px}
+.review-meter{height:12px;background:#3d3130;overflow:hidden;margin:12px 0 16px}
+.review-meter i{display:block;height:100%;background:var(--coral)}
+.whatif-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:78px;margin-top:53px}
+.whatif-inputs label{display:flex;justify-content:space-between;font-size:20px;color:var(--dim);width:95%}
+.whatif-inputs output{color:var(--lav);font:20px var(--mono)}
+.whatif-inputs input{width:95%;margin:17px 0 30px}
+.whatif-inputs .note{margin-top:24px}
+.whatif-grid aside{border-left:1px solid var(--line);padding:15px 0 0 37px}
+.whatif-grid aside .note{margin-top:24px}
+.whatif-grid aside .readout{margin-top:35px}
+@media print{
+html,body{width:1600px;height:auto;overflow:visible!important}
+.slide,.slide[hidden]{display:block!important;position:relative;inset:auto;width:1600px;height:900px;break-inside:avoid;page-break-inside:avoid}
+.slide:last-child{break-after:auto}
+.slide *, .slide:before,.slide:after{animation:none!important;transition:none!important}
+[data-print-hide]{display:none!important}
+input[type=range]{pointer-events:none}
+}
+@media screen{
+.print-deck .viewport,.print-deck .frame{position:static;display:block;transform:none!important;overflow:visible;width:1600px;height:auto}
+.print-deck .slide,.print-deck .slide[hidden]{display:block!important;position:relative;inset:auto;width:1600px;height:900px}
+.print-deck .slide *{animation:none!important;transition:none!important}
+}
+.print-figure{display:none}
+@media print {
+  .scene{visibility:hidden}
+  .print-figure{display:block;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+  .hero-scene figcaption,.data figcaption,.chart-layout .chart-caption{z-index:2}
+}
 </style></head>
 <body><main class="viewport" aria-label="RESL D5 interactive slides"><div class="frame">
 <section class="slide cover" id="s1" data-title="RESL Mortgage Risk Research" aria-label="Slide 1: RESL Mortgage Risk Research"><div class="kicker">Sheridan College / INFO53883<span>D5 Final Presentation</span></div>
@@ -584,13 +645,21 @@ dialog .current{border-color:var(--lime);color:var(--lime)}
 <article><strong>2022</strong><div><h3>Evaluate the frozen model</h3><p>44,882 eligible loans in the final test</p></div></article>
 </div></aside>
 </div>
-<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_protocol_2026-11-27.md" target="_blank" rel="noopener noreferrer">[3] Accepted target, split and evaluation protocol</a><span>Team 2B&nbsp; / &nbsp;05</span></footer></section><section class="slide arch" id="s6" data-title="Python trains the model. JavaScript runs it" aria-label="Slide 6: Python trains the model. JavaScript runs it" hidden><div class="kicker">System architecture<span>RESL / D5</span></div><h2>Python trains the model. JavaScript runs it</h2><p class="deck-sub">The static application uses the same frozen feature order and model package.</p>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_protocol_2026-11-27.md" target="_blank" rel="noopener noreferrer">[3] Accepted target, split and evaluation protocol</a><span>Team 2B&nbsp; / &nbsp;05</span></footer></section><section class="slide appendix tech-audit" id="s6" data-title="How 50,000 test loans became 44,882 labels" aria-label="Slide 6: How 50,000 test loans became 44,882 labels" hidden><div class="kicker">Label lineage<span>RESL / D5</span></div><h2>How 50,000 test loans became 44,882 labels</h2><p class="deck-sub">2022 vintage / 5,118 censored or excluded rows remain outside the metric denominators.</p>
+<div class="tech-split reveal">
+<div><table class="tight"><thead><tr><th scope=col>Reason</th><th scope=col>Loans</th></tr></thead><tbody><tr class=""><td class="">Known event</td><td class="num">884</td></tr><tr class=""><td class="">Complete follow-up without event</td><td class="num">43,998</td></tr><tr class=""><td class="">Early payoff</td><td class="num">4,329</td></tr><tr class=""><td class="">Follow-up gap or incomplete</td><td class="num">572</td></tr><tr class=""><td class="">Noncredit exit</td><td class="num">177</td></tr><tr class=""><td class="">Ambiguous calendar or performance</td><td class="num">40</td></tr></tbody></table>
+<p class="note baseline">884 observed events + 43,998 observed non-events = 44,882 eligible observations.</p></div>
+<div class="stack tech-copy"><div><h3>Stream and join</h3><p class="note">Join origination to monthly performance by loan key. A loan/month is unique. Reject orphan keys and flag calendar ambiguity.</p></div>
+<div><h3>Apply the event contract</h3><p class="note">Delinquency code 03+, REO acquisition RA, or distressed termination code 02, 03 or 09 within 24 months and reported by the cutoff.</p></div>
+<div><h3>Separate missingness from the label</h3><p class="note">An observed qualifying event supplies a positive label. A no-event label requires 24 known statuses. Early payoff and incomplete follow-up are censored.</p></div></div>
+</div>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/research_cohort.py" target="_blank" rel="noopener noreferrer">[2, 3] Cohort reason counts and implemented label rules</a><span>Team 2B&nbsp; / &nbsp;06</span></footer></section><section class="slide arch" id="s7" data-title="Python trains the model. JavaScript runs it" aria-label="Slide 7: Python trains the model. JavaScript runs it" hidden><div class="kicker">System architecture<span>RESL / D5</span></div><h2>Python trains the model. JavaScript runs it</h2><p class="deck-sub">The static application uses the same frozen feature order and model package.</p>
 <div class="arch-grid reveal"><article><div class="plane" aria-hidden="true"><i></i><i></i><i></i></div><span class="label">Freddie Mac</span><h3>Source and cohort</h3><p>Stream and join loan files. Construct outcomes and train, validation and test cohorts.</p></article><article><div class="plane" aria-hidden="true"><i></i><i></i><i></i></div><span class="label">Python / scikit-learn</span><h3>Train and freeze</h3><p>Fit preprocessing and model in Python. Freeze calibration and the review threshold.</p></article><article><div class="plane" aria-hidden="true"><i></i><i></i><i></i></div><span class="label">JSON / SHA-256</span><h3>Package</h3><p>Publish coefficients, encodings, manifest checksum and aggregate study evidence.</p></article><article><div class="plane" aria-hidden="true"><i></i><i></i><i></i></div><span class="label">JavaScript / GitHub Pages</span><h3>Browser inference</h3><p>Verify the bundle, validate inputs and calculate locally in JavaScript.</p></article></div>
 <div class="tech-bottom">
 <div><h3>Training features</h3><p>Credit score, DTI, LTV, original balance (USD), annual rate, term, purpose, occupancy and property type.</p></div>
 <div><h3>What the site publishes</h3><p>A model bundle and aggregate study results. Raw records and per-loan predictions stay outside the public build.</p></div>
 </div>
-<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/build_research_site.py" target="_blank" rel="noopener noreferrer">[4] Public bundle builder and publication checks</a><span>Team 2B&nbsp; / &nbsp;06</span></footer></section><section class="slide selection" id="s7" data-title="Regularized logistic regression won on validation" aria-label="Slide 7: Regularized logistic regression won on validation" hidden><div class="kicker">Model selection<span>RESL / D5</span></div><h2>Regularized logistic regression won on validation</h2><p class="deck-sub">The team used the lowest calibrated Brier score on the later 2019 validation subset.</p>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/build_research_site.py" target="_blank" rel="noopener noreferrer">[4] Public bundle builder and publication checks</a><span>Team 2B&nbsp; / &nbsp;07</span></footer></section><section class="slide selection" id="s8" data-title="Regularized logistic regression won on validation" aria-label="Slide 8: Regularized logistic regression won on validation" hidden><div class="kicker">Model selection<span>RESL / D5</span></div><h2>Regularized logistic regression won on validation</h2><p class="deck-sub">The team used the lowest calibrated Brier score on the later 2019 validation subset.</p>
 <div class="select-grid reveal">
 <div><table class="tight"><thead><tr><th scope=col>Candidate</th><th scope=col><div class="scale-ends"><span>0.0880</span><span>0.08855</span></div></th><th scope=col>Brier score</th><th scope=col>ROC AUC</th></tr></thead><tbody><tr class="tr-focus"><td class="">Logistic, C = 0.1</td><td class=""><div class="dotscale" aria-hidden="true" style="--value:9.444%"><i></i></div></td><td class="num">0.088052</td><td class="num">0.6505</td></tr><tr class=""><td class="">Logistic, C = 1</td><td class=""><div class="dotscale" aria-hidden="true" style="--value:21.353%"><i></i></div></td><td class="num">0.088117</td><td class="num">0.6477</td></tr><tr class=""><td class="">Logistic, C = 10</td><td class=""><div class="dotscale" aria-hidden="true" style="--value:23.790%"><i></i></div></td><td class="num">0.088131</td><td class="num">0.6471</td></tr><tr class=""><td class="">Forest depth 8, balanced</td><td class=""><div class="dotscale" aria-hidden="true" style="--value:47.150%"><i></i></div></td><td class="num">0.088259</td><td class="num">0.6403</td></tr><tr class=""><td class="">Forest depth 4, balanced</td><td class=""><div class="dotscale" aria-hidden="true" style="--value:48.760%"><i></i></div></td><td class="num">0.088268</td><td class="num">0.6396</td></tr><tr class=""><td class="">Forest depth 8, unweighted</td><td class=""><div class="dotscale" aria-hidden="true" style="--value:93.492%"><i></i></div></td><td class="num">0.088514</td><td class="num">0.6435</td></tr><tr class=""><td class="">Forest depth 4, unweighted</td><td class=""><div class="dotscale" aria-hidden="true" style="--value:94.047%"><i></i></div></td><td class="num">0.088517</td><td class="num">0.6337</td></tr></tbody></table>
 <p class="note" style="margin-top:21px">Seven learned candidates shared the selection loans. The rule ranking was a separate benchmark.</p></div>
@@ -598,7 +667,15 @@ dialog .current{border-color:var(--lime);color:var(--lime)}
 <h3>Brier score</h3><div class="formula">1/N × Σ(p<sub>i</sub> − y<sub>i</sub>)<sup>2</sup></div>
 <p class="note" style="margin-top:11px">Squared error between the estimate and binary outcome. Lower is better.</p>
 <h3>What was frozen</h3><p class="note">A single model, its preprocessing, calibration coefficients and review cutoff.</p></aside></div>
-<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_freeze_2026-11-27.md" target="_blank" rel="noopener noreferrer">[5] Published pre-test freeze and candidate results</a><span>Team 2B&nbsp; / &nbsp;07</span></footer></section><section class="slide mathslide" id="s8" data-title="Nine fields become a 29-term model vector" aria-label="Slide 8: Nine fields become a 29-term model vector" hidden><div class="kicker">Technical implementation<span>RESL / D5</span></div><h2>Nine fields become a 29-term model vector</h2><p class="deck-sub">The deployed JSON preserves preprocessing and the estimator.</p>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_freeze_2026-11-27.md" target="_blank" rel="noopener noreferrer">[5] Published pre-test freeze and candidate results</a><span>Team 2B&nbsp; / &nbsp;08</span></footer></section><section class="slide arch freeze" id="s9" data-title="The final test opens after the model freezes" aria-label="Slide 9: The final test opens after the model freezes" hidden><div class="kicker">Reproducibility<span>RESL / D5</span></div><h2>The final test opens after the model freezes</h2><p class="deck-sub">Calibration, comparison and threshold selection happen in 2019. The 2022 outcome file stays sealed until the freeze.</p>
+<div class="freeze-track reveal">
+<article><span class="label">2016 / training</span><b>38,914</b><h3>Fit candidates</h3><p>Learn numeric statistics and category order. Fit three logistic and four forest candidates.</p></article>
+<article><span class="label">Early 2019 / calibration</span><b>7,657</b><h3>Fit sigmoid</h3><p>Estimate calibration slope and intercept on loans first paid before July 2019.</p></article>
+<article><span class="label">Later 2019 / selection</span><b>15,300</b><h3>Select and freeze</h3><p>Rank by calibrated Brier. Select C = 0.1 and freeze the 13.4938% cutoff targeting 10% review.</p></article>
+<article><span class="label">2022 / held-out test</span><b>44,882</b><h3>Evaluate once</h3><p>Verify the model checksum and unused freeze record before reading the final labels.</p></article>
+</div>
+<div class="hashline"><span class="label">Frozen estimator SHA-256</span><code>b74a9a6002fc67cece93f19b5b9ccc0897c06ffb7e4a48944608e6eb815bef2c</code></div>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_freeze_2026-11-27.md" target="_blank" rel="noopener noreferrer">[5] Public freeze includes the fitted-model checksum and selection rules</a><span>Team 2B&nbsp; / &nbsp;09</span></footer></section><section class="slide mathslide" id="s10" data-title="Nine fields become a 29-term model vector" aria-label="Slide 10: Nine fields become a 29-term model vector" hidden><div class="kicker">Technical implementation<span>RESL / D5</span></div><h2>Nine fields become a 29-term model vector</h2><p class="deck-sub">The deployed JSON preserves preprocessing and the estimator.</p>
 <div class="math-layout reveal">
 <div class="math-hero"><div class="big">29</div><h3>fitted feature coefficients</h3><p class="note">The 2016 training cohort fits the logistic model and intercept.</p></div>
 <div class="equations">
@@ -607,7 +684,7 @@ dialog .current{border-color:var(--lime);color:var(--lime)}
   <div class="eq-row"><h3>Calibrate</h3><div class="formula">p̂ = σ(a · logit(q) + b)</div><p>Clip <em>q</em> before logit. Early 2019 validation fits <em>a</em> = 0.505192 and <em>b</em> = 0.004973.</p></div>
   <div class="math-example"><span class="label lime">Worked example / missing credit score</span><p>Impute 758, subtract 749.30 and divide by 46.57. The scaled value is about 0.187 and the missing indicator is 1.</p></div>
 </div></div>
-<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/model.json" target="_blank" rel="noopener noreferrer">[4, 5] Deployed model JSON and pre-test freeze</a><span>Team 2B&nbsp; / &nbsp;08</span></footer></section><section class="slide impl" id="s9" data-title="The same frozen model runs in Python and JavaScript" aria-label="Slide 9: The same frozen model runs in Python and JavaScript" hidden><div class="kicker">Browser implementation<span>RESL / D5</span></div><h2>The same frozen model runs in Python and JavaScript</h2><p class="deck-sub">Source excerpts show how the browser reproduces the Python model’s estimate.</p>
+<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/model.json" target="_blank" rel="noopener noreferrer">[4, 5] Deployed model JSON and pre-test freeze</a><span>Team 2B&nbsp; / &nbsp;10</span></footer></section><section class="slide impl" id="s11" data-title="The same frozen model runs in Python and JavaScript" aria-label="Slide 11: The same frozen model runs in Python and JavaScript" hidden><div class="kicker">Browser implementation<span>RESL / D5</span></div><h2>The same frozen model runs in Python and JavaScript</h2><p class="deck-sub">Source excerpts show how the browser reproduces the Python model’s estimate.</p>
 <div class="impl-grid reveal">
 <div><pre class="codebox"><b>model.mjs / scoring excerpts</b>
 <span class="code-line">38</span>  vector.push(((value === null ? stat.median : value)-stat.mean)/stat.scale,
@@ -627,25 +704,32 @@ dialog .current{border-color:var(--lime);color:var(--lime)}
 <div class="formula">2.22 × 10<sup>−16</sup></div><h3>Maximum absolute difference</h3>
 <p>The regression comparison checks implementation agreement.</p></aside>
 </div>
-<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/research_web/model.mjs" target="_blank" rel="noopener noreferrer">[6] Browser source and repository verification record</a><span>Team 2B&nbsp; / &nbsp;09</span></footer></section><section class="slide chart-slide" id="s10" data-title="The frozen model showed ranking signal" aria-label="Slide 10: The frozen model showed ranking signal" hidden><div class="kicker">Held-out evaluation<span>RESL / D5</span></div><h2>The frozen model showed ranking signal</h2><p class="deck-sub">Separate 2022 test vintage: 44,882 observed outcomes and 884 events.</p>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/research_web/model.mjs" target="_blank" rel="noopener noreferrer">[6] Browser source and repository verification record</a><span>Team 2B&nbsp; / &nbsp;11</span></footer></section><section class="slide mathslide trace-slide" id="s12" data-title="From nine inputs to a 6.78% model estimate" aria-label="Slide 12: From nine inputs to a 6.78% model estimate" hidden><div class="kicker">Worked inference<span>RESL / D5</span></div><h2>From nine inputs to a 6.78% model estimate</h2><p class="deck-sub">Exact calculation for the fictional purchase preset shown in the demo.</p>
+<div class="trace-grid reveal">
+<article><span class="label">Feature vector</span><div class="formula">12 + 17 = 29</div><h3>6 numeric inputs × 2</h3><p>Each produces a scaled term and a missing flag. Purpose, occupancy and property type contribute 5, 5 and 7 one-hot slots.</p><p class="note baseline">FICO 740 standardizes to -0.1996 on the stored training mean and scale.</p></article>
+<article><span class="label">Raw estimator</span><div class="formula">z = -5.1972</div><h3>q = sigmoid(z) = 0.550%</h3><p>The model sums the intercept and 29 weighted terms. The raw sigmoid provides a score for the calibration step.</p></article>
+<article><span class="label">Validation calibration</span><div class="formula">a·z + b = -2.6206</div><h3>sigmoid(a·z + b) = 6.78%</h3><p>Multiply the logit by 0.505192, add 0.004973, then take the sigmoid. The estimate falls below the frozen 13.49% review cutoff.</p></article>
+</div>
+<div class="hashline"><span class="label">Fictional profile</span><span>FICO 740 / DTI 28% / LTV 70% / $250,000 USD / 4.5% / 360 months / purchase / primary / single-family</span></div>
+<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/model.json" target="_blank" rel="noopener noreferrer">[4, 6, 8] Calculated from the published model, scoring code and purchase preset</a><span>Team 2B&nbsp; / &nbsp;12</span></footer></section><section class="slide chart-slide" id="s13" data-title="The frozen model showed ranking signal" aria-label="Slide 13: The frozen model showed ranking signal" hidden><div class="kicker">Held-out evaluation<span>RESL / D5</span></div><h2>The frozen model showed ranking signal</h2><p class="deck-sub">Separate 2022 test vintage: 44,882 observed outcomes and 884 events.</p>
 <div class="chart-layout reveal">
 <figure><canvas class="scene" id="ranking" data-viz="ranking" role="img" aria-label="ROC and precision-recall curves for the 2022 test cohort. The ROC AUC is 0.7518."></canvas>
 <div class="chart-tools"><button type="button" class="small-button" data-curve="roc" aria-pressed="true">ROC</button><button type="button" class="small-button" data-curve="pr" aria-pressed="false">Precision–recall</button><button type="button" class="small-button" data-replay>Replay</button></div>
-<figcaption class="chart-caption" id="ranking-caption">The violet point marks the frozen review cutoff.</figcaption></figure>
+<figcaption class="chart-caption" id="ranking-caption">Drag along the curve to inspect a published ROC operating point.</figcaption><div class="inline-slider" data-print-hide><label for="roc-position">Operating point</label><input id="roc-position" type="range" min="0" value="0" step="1"><button type="button" class="small-button" id="roc-reset">Frozen</button></div></figure>
 <aside><div class="label">2022 held-out cohort</div><span class="big lime">0.7518</span><h3>ROC AUC</h3><p>95% bootstrap interval<br>0.7366–0.7670</p><hr>
-<span class="big lav">0.0615</span><h3>Average precision</h3><p>The event-rate reference is 0.0197. AUC summarizes ranking across thresholds.</p></aside>
+<span class="big lav">0.0615</span><h3>Average precision</h3><p>The event-rate reference is 0.0197.</p><div class="readout"><div id="roc-label">Frozen operating point</div><div>Flagged <b id="roc-flagged">10,414</b></div><div>Recall <b id="roc-recall">59.28%</b></div><div>Precision <b id="roc-precision">5.03%</b></div></div></aside>
 </div>
-<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/study.json" target="_blank" rel="noopener noreferrer">[7] Published ROC curve, bootstrap interval and aggregate metrics</a><span>Team 2B&nbsp; / &nbsp;10</span></footer></section><section class="slide chart-slide calib" id="s11" data-title="The 2022 scores overestimated event frequency" aria-label="Slide 11: The 2022 scores overestimated event frequency" hidden><div class="kicker">Held-out evaluation<span>RESL / D5</span></div><h2>The 2022 scores overestimated event frequency</h2><p class="deck-sub">Every score group had a lower observed event rate than its mean estimate.</p>
+<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/study.json" target="_blank" rel="noopener noreferrer">[7] Published ROC curve, bootstrap interval and aggregate metrics</a><span>Team 2B&nbsp; / &nbsp;13</span></footer></section><section class="slide chart-slide calib" id="s14" data-title="The 2022 scores overestimated event frequency" aria-label="Slide 14: The 2022 scores overestimated event frequency" hidden><div class="kicker">Held-out evaluation<span>RESL / D5</span></div><h2>The 2022 scores overestimated event frequency</h2><p class="deck-sub">Every score group had a lower observed event rate than its mean estimate.</p>
 <div class="chart-layout reveal">
 <figure><canvas class="scene" id="calibration" data-viz="calibration" role="img" aria-label="Ten score groups plot average model estimates against observed event rates. All groups are below the perfect calibration line."></canvas>
 <div class="chart-tools"><button type="button" class="small-button" data-replay>Replay</button></div>
-<figcaption class="chart-caption" id="calibration-caption">Hover over a score group to inspect the exact values.</figcaption></figure>
+<figcaption class="chart-caption" id="calibration-caption">Drag across the dots to inspect the ten equal-frequency score groups.</figcaption><div class="inline-slider" data-print-hide><label for="calibration-position">Score group</label><input id="calibration-position" type="range" min="1" max="10" value="10" step="1"></div></figure>
 <aside><div class="label">Mean model estimate</div><span class="big coral">10.15%</span>
 <div class="label">Observed event rate</div><span class="big lime">1.97%</span>
 <div class="readout"><div>Model Brier score <b>0.02695</b></div><div>Training-prevalence benchmark <b>0.01943</b></div></div>
-<p style="margin-top:16px">The constant benchmark had lower probability error on the same test loans.</p></aside>
+<p style="margin-top:16px">The constant benchmark had lower probability error on the same test loans.</p><div class="readout"><div id="cal-group">Group 10 · 4,488 loans</div><div>Mean estimate / observed <b id="cal-values">22.31% / 6.80%</b></div><div>Overestimation <b id="cal-gap">+15.51 pp</b></div></div></aside>
 </div>
-<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/study.json" target="_blank" rel="noopener noreferrer">[7] Held-out calibration and constant-prevalence benchmark</a><span>Team 2B&nbsp; / &nbsp;11</span></footer></section><section class="slide cutoff" id="s12" data-title="The frozen cutoff flagged 23.2% of test loans" aria-label="Slide 12: The frozen cutoff flagged 23.2% of test loans" hidden><div class="kicker">Operating point<span>RESL / D5</span></div><h2>The frozen cutoff flagged 23.2% of test loans</h2><p class="deck-sub">Early validation fit calibration. Later validation set a 13.49% score cutoff targeting 10% review capacity.</p>
+<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/study.json" target="_blank" rel="noopener noreferrer">[7] Held-out calibration and constant-prevalence benchmark</a><span>Team 2B&nbsp; / &nbsp;14</span></footer></section><section class="slide cutoff" id="s15" data-title="The frozen cutoff flagged 23.2% of test loans" aria-label="Slide 15: The frozen cutoff flagged 23.2% of test loans" hidden><div class="kicker">Operating point<span>RESL / D5</span></div><h2>The frozen cutoff flagged 23.2% of test loans</h2><p class="deck-sub">Early validation fit calibration. Later validation set a 13.49% score cutoff targeting 10% review capacity.</p>
 <div class="cutoff-layout reveal">
 <div><div class="label">Review workload / 2022</div><div class="big">23.2%</div><h3>10,414 of 44,882 loans flagged</h3>
 <div class="capacity"><span class="label">Intended capacity · 10%</span><div class="meter plan"><i style="--w:33.333%"></i></div>
@@ -655,7 +739,20 @@ dialog .current{border-color:var(--lime);color:var(--lime)}
 <div class="summary-pair"><div><b class="lime">59.28%</b><span>Recall / 524 of 884 events</span></div><div><b class="coral">5.03%</b><span>Precision / 524 of 10,414 flags</span></div></div>
 <p class="tagline">An always-negative rule reaches 98.03% accuracy and captures zero events.</p></div>
 </div>
-<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/study.json" target="_blank" rel="noopener noreferrer">[7] Frozen cutoff and held-out confusion counts</a><span>Team 2B&nbsp; / &nbsp;12</span></footer></section><section class="slide demo-slide" id="s13" data-title="Three fictional paths through the workspace" aria-label="Slide 13: Three fictional paths through the workspace" hidden><div class="kicker">Product demonstration<span>RESL / D5</span></div><h2>Three fictional paths through the workspace</h2><p class="deck-sub">The live browser uses the real-data model. The application profiles below are invented.</p>
+<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/study.json" target="_blank" rel="noopener noreferrer">[7] Frozen cutoff and held-out confusion counts</a><span>Team 2B&nbsp; / &nbsp;15</span></footer></section><section class="slide cutoff policy" id="s16" data-title="Review capacity changes the trade-off" aria-label="Slide 16: Review capacity changes the trade-off" hidden><div class="kicker">Decision analysis<span>RESL / D5</span></div><h2>Review capacity changes the trade-off</h2><p class="deck-sub">Sensitivity analysis on released 2022 ROC operating points. This retrospective view is exploratory.</p>
+<div class="policy-layout reveal">
+<div class="policy-selector">
+<div class="label">Review load / selector</div>
+<div class="big" id="policy-load">23.20%</div>
+<div class="control-row" data-print-hide><button type="button" class="small-button" data-policy="ten">≈10%</button><button type="button" class="small-button" data-policy="frozen" aria-pressed="true">Frozen</button><button type="button" class="small-button" data-policy="thirty">≈30%</button></div>
+<label data-print-hide for="policy-position" class="label">Explore sampled operating points</label><input data-print-hide id="policy-position" type="range" min="0" value="0" step="1">
+<div class="review-meter"><i id="policy-fill" style="width:23.20%"></i></div>
+<div class="readout policy-detail"><div>Loans flagged <b id="policy-flagged">10,414</b></div><div>Events found <b id="policy-tp">524</b></div><div>Recall <b id="policy-recall">59.28%</b></div><div>Precision <b id="policy-precision">5.03%</b></div></div>
+</div>
+<aside><h3>Three reference points</h3><table class="tight"><thead><tr><th scope=col>Operating point</th><th scope=col>Flagged</th><th scope=col>Events found</th><th scope=col>Recall</th><th scope=col>Precision</th></tr></thead><tbody><tr class=""><td class="">About 10% capacity</td><td class="num">4,464</td><td class="num">303</td><td class="num">34.28%</td><td class="num">6.79%</td></tr><tr class="tr-focus"><td class="">Frozen 13.49% cutoff</td><td class="num">10,414</td><td class="num">524</td><td class="num">59.28%</td><td class="num">5.03%</td></tr><tr class=""><td class="">About 30% capacity</td><td class="num">13,442</td><td class="num">596</td><td class="num">67.42%</td><td class="num">4.43%</td></tr></tbody></table>
+<p class="note baseline">Rates come from integer counts reconstructed from 150 public ROC points and the exact frozen confusion matrix. The capacity scenarios pick the closest published point at or below the stated capacity.</p><p class="note">Numeric cutoff scores are available for the frozen policy. The ROC file publishes rates for the other points.</p></aside>
+</div>
+<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/study.json" target="_blank" rel="noopener noreferrer">[7] Public ROC samples and exact frozen operating point</a><span>Team 2B&nbsp; / &nbsp;16</span></footer></section><section class="slide demo-slide" id="s17" data-title="Three fictional paths through the workspace" aria-label="Slide 17: Three fictional paths through the workspace" hidden><div class="kicker">Product demonstration<span>RESL / D5</span></div><h2>Three fictional paths through the workspace</h2><p class="deck-sub">The live browser uses the real-data model. The application profiles below are invented.</p>
 <div class="demo-grid reveal">
 <section><div class="case-tabs" role="group" aria-label="Fictional example">
 <button type="button" data-case="Purchase example" aria-pressed="true">Purchase</button>
@@ -666,24 +763,36 @@ dialog .current{border-color:var(--lime);color:var(--lime)}
 <aside class="demo-output" id="case-result" aria-live="polite"><div class="label">Model estimate</div><div class="big" id="case-score"></div><h3 id="case-status"></h3><p id="case-note"></p></aside>
 </div>
 <div class="demo-bottom"><p>The demo exposes missing values and rejects out-of-range values before scoring.</p><a href="https://hazimali07.github.io/resl-capstone/#application" target="_blank" rel="noopener noreferrer">Open the live RESL workspace ↗</a></div>
-<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/demo.json" target="_blank" rel="noopener noreferrer">[8] Hosted presets and browser source, verified against the deployed model</a><span>Team 2B&nbsp; / &nbsp;13</span></footer></section><section class="slide limits" id="s14" data-title="A research prototype with explicit limits" aria-label="Slide 14: A research prototype with explicit limits" hidden><div class="kicker">Interpretation and next steps<span>RESL / D5</span></div><h2>A research prototype with explicit limits</h2><p class="deck-sub">The browser exposes the calibration issue and shows feature associations relative to a reference profile.</p><div class="two reveal"><section><p class="label lime">What the final test supports</p><br><article><h3>Ranking in the observed cohort</h3><p>The frozen model ranked risk on the later held-out cohort with a ROC AUC of 0.7518.</p></article><article><h3>An auditable implementation</h3><p>The package fixes feature order, preprocessing, coefficients and cutoff, and verifies its checksum before scoring.</p></article><article><h3>Descriptive group checks</h3><p>Purpose-based recall ranged from 31.75% for refinance to 66.09% for cash-out on the frozen test cutoff.</p></article></section><section><p class="label lav">What further validation requires</p><br><article><h3>Probability and review capacity</h3><p>Develop and test recalibration on a new split. Reserve another untouched vintage for evaluation.</p></article><article><h3>Population transfer</h3><p>Assess sample selection, censoring and a point-in-time data design. Use locally relevant data before Canadian application.</p></article><article><h3>Fairness and operations</h3><p>Measure protected-group performance where appropriate and permitted. Define human review capacity before setting a cutoff.</p></article></section></div><footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_review_2026-11-27.md" target="_blank" rel="noopener noreferrer">[2, 7] Cohort limitations, group error checks and model evidence</a><span>Team 2B&nbsp; / &nbsp;14</span></footer></section><section class="slide close" id="s15" data-title="What RESL delivered" aria-label="Slide 15: What RESL delivered" hidden><div class="kicker">Conclusion<span>RESL / D5</span></div><h2>What RESL delivered</h2><p class="deck-sub">A reproducible mortgage-risk study and an interactive browser research workspace.</p>
+<footer class="source"><a href="https://hazimali07.github.io/resl-capstone/demo.json" target="_blank" rel="noopener noreferrer">[8] Hosted presets and browser source, verified against the deployed model</a><span>Team 2B&nbsp; / &nbsp;17</span></footer></section><section class="slide demo-slide whatif" id="s18" data-title="Change one input and watch the frozen model respond" aria-label="Slide 18: Change one input and watch the frozen model respond" hidden><div class="kicker">Live technical demo<span>RESL / D5</span></div><h2>Change one input and watch the frozen model respond</h2><p class="deck-sub">Fictional purchase profile. Move credit score, debt-to-income ratio or loan-to-value ratio.</p>
+<div class="whatif-grid reveal">
+<div class="whatif-inputs">
+<label for="what-credit">Credit score <output id="what-credit-out">740</output></label><input id="what-credit" type="range" min="620" max="820" step="5" value="740">
+<label for="what-dti">Debt-to-income ratio <output id="what-dti-out">28%</output></label><input id="what-dti" type="range" min="15" max="65" step="1" value="28">
+<label for="what-ltv">Loan-to-value ratio <output id="what-ltv-out">70%</output></label><input id="what-ltv" type="range" min="40" max="110" step="1" value="70">
+<button class="small-button" id="what-reset" type="button" data-print-hide>Restore purchase preset</button>
+<p class="note baseline">Original balance $250,000 USD / annual rate 4.5% / term 360 months / primary / single-family. These inputs stay fixed.</p>
+</div>
+<aside><div class="label">Research estimate</div><div class="big lime" id="what-score">6.78%</div><div class="readout" id="what-readout"><div>Change from baseline <b id="what-delta">+0.00 pp</b></div><div>Raw sigmoid estimate <b id="what-raw">0.550%</b></div><div>Review cutoff <b id="what-state">Below 13.49%</b></div></div>
+<p class="note baseline">The original browser scorer recomputes the example from the frozen coefficients. Changes show model sensitivity within this example.</p></aside></div>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/research_web/model.mjs" target="_blank" rel="noopener noreferrer">[4, 6, 8] Frozen public model and original JavaScript scoring implementation</a><span>Team 2B&nbsp; / &nbsp;18</span></footer></section><section class="slide limits" id="s19" data-title="A research prototype with explicit limits" aria-label="Slide 19: A research prototype with explicit limits" hidden><div class="kicker">Interpretation and next steps<span>RESL / D5</span></div><h2>A research prototype with explicit limits</h2><p class="deck-sub">The browser exposes the calibration issue and shows feature associations relative to a reference profile.</p><div class="two reveal"><section><p class="label lime">What the final test supports</p><br><article><h3>Ranking in the observed cohort</h3><p>The frozen model ranked risk on the later held-out cohort with a ROC AUC of 0.7518.</p></article><article><h3>An auditable implementation</h3><p>The package fixes feature order, preprocessing, coefficients and cutoff, and verifies its checksum before scoring.</p></article><article><h3>Descriptive group checks</h3><p>Purpose-based recall ranged from 31.75% for refinance to 66.09% for cash-out on the frozen test cutoff.</p></article></section><section><p class="label lav">What further validation requires</p><br><article><h3>Probability and review capacity</h3><p>Develop and test recalibration on a new split. Reserve another untouched vintage for evaluation.</p></article><article><h3>Population transfer</h3><p>Assess sample selection, censoring and a point-in-time data design. Use locally relevant data before Canadian application.</p></article><article><h3>Fairness and operations</h3><p>Measure protected-group performance where appropriate and permitted. Define human review capacity before setting a cutoff.</p></article></section></div><footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_review_2026-11-27.md" target="_blank" rel="noopener noreferrer">[2, 7] Cohort limitations, group error checks and model evidence</a><span>Team 2B&nbsp; / &nbsp;19</span></footer></section><section class="slide close" id="s20" data-title="What RESL delivered" aria-label="Slide 20: What RESL delivered" hidden><div class="kicker">Conclusion<span>RESL / D5</span></div><h2>What RESL delivered</h2><p class="deck-sub">A reproducible mortgage-risk study and an interactive browser research workspace.</p>
 <div class="close-grid reveal"><section><article><h3>Data and protocol</h3><p>Joined real mortgage records to monthly performance with a 24-month outcome and chronological test.</p></article><article><h3>Frozen model and evidence</h3><p>Selected logistic regression on 2019 validation. Evaluated ranking, calibration and review workload on 2022 data.</p></article><article><h3>Auditable web demo</h3><p>Browser scoring with validated example inputs, a model checksum and visible limitations.</p></article></section>
 <aside class="artifact-links"><div class="label lime">Project artifacts</div><a href="https://hazimali07.github.io/resl-capstone/" target="_blank" rel="noopener noreferrer">Public browser demo</a><a href="https://github.com/HazimAli07/resl-capstone" target="_blank" rel="noopener noreferrer">GitHub source and documentation</a><a href="https://hazimali07.github.io/resl-capstone/#results" target="_blank" rel="noopener noreferrer">2022 held-out study results</a><a href="https://github.com/HazimAli07/resl-capstone/actions/runs/46088773709" target="_blank" rel="noopener noreferrer">Model checks on GitHub Actions</a></aside></div>
-<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone" target="_blank" rel="noopener noreferrer">RESL capstone project artifacts</a><span>Team 2B&nbsp; / &nbsp;15</span></footer></section><section class="slide appendix" id="s16" data-title="Tests cover file, label and runtime boundaries" aria-label="Slide 16: Tests cover file, label and runtime boundaries" hidden><div class="kicker">Appendix / software verification<span>RESL / D5</span></div><h2>Tests cover file, label and runtime boundaries</h2><p class="deck-sub">Selected verification checks and the failure each one is designed to catch.</p>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone" target="_blank" rel="noopener noreferrer">RESL capstone project artifacts</a><span>Team 2B&nbsp; / &nbsp;20</span></footer></section><section class="slide appendix" id="s21" data-title="Tests cover file, label and runtime boundaries" aria-label="Slide 21: Tests cover file, label and runtime boundaries" hidden><div class="kicker">Appendix / software verification<span>RESL / D5</span></div><h2>Tests cover file, label and runtime boundaries</h2><p class="deck-sub">Selected verification checks and the failure each one is designed to catch.</p>
 <table class="qa-table"><tbody><tr><th scope="row">Data intake</th><td>Duplicate loan keys, duplicate loan-months, and orphan joins.</td></tr><tr><th scope="row">Outcome logic</th><td>Horizon boundaries, early payoff and incomplete follow-up.</td></tr><tr><th scope="row">Model lifecycle</th><td>Train-only preprocessing, chronology, matching feature order and frozen model identity.</td></tr><tr><th scope="row">Browser inference</th><td>Missing values, score cutoff ties, invalid types and package checksum.</td></tr><tr><th scope="row">Release</th><td>Data checks, model checks and GitHub Pages deployment completed successfully.</td></tr></tbody></table>
 <p class="note baseline" style="margin-top:37px"><strong class="lime">Package identity</strong> · GitHub main a5a0acd / Deployed model SHA-256 b74a9a6002fc67cece93…</p>
-<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/actions/runs/46088773709" target="_blank" rel="noopener noreferrer">[6] Model-check workflow completion on the merged commit</a><span>Team 2B&nbsp; / &nbsp;16</span></footer></section><section class="slide appendix" id="s17" data-title="What the cutoff misses" aria-label="Slide 17: What the cutoff misses" hidden><div class="kicker">Appendix / baseline and subgroup checks<span>RESL / D5</span></div><h2>What the cutoff misses</h2><p class="deck-sub">Loan-purpose results use the same frozen cutoff and the 2022 observed-outcome cohort.</p>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/actions/runs/46088773709" target="_blank" rel="noopener noreferrer">[6] Model-check workflow completion on the merged commit</a><span>Team 2B&nbsp; / &nbsp;21</span></footer></section><section class="slide appendix" id="s22" data-title="What the cutoff misses" aria-label="Slide 22: What the cutoff misses" hidden><div class="kicker">Appendix / baseline and subgroup checks<span>RESL / D5</span></div><h2>What the cutoff misses</h2><p class="deck-sub">Loan-purpose results use the same frozen cutoff and the 2022 observed-outcome cohort.</p>
 <div class="select-grid reveal"><div><table class=""><thead><tr><th scope=col>Loan purpose</th><th scope=col>Loans</th><th scope=col>Events</th><th scope=col>Recall</th><th scope=col>Precision</th></tr></thead><tbody><tr class=""><td class="">Purchase</td><td class="num">30,164</td><td class="num">473</td><td class="num">57.93%</td><td class="num">4.11%</td></tr><tr class=""><td class="">Refinance</td><td class="num">3,976</td><td class="num">63</td><td class="num">31.75%</td><td class="num">7.02%</td></tr><tr class=""><td class="">Cash-out</td><td class="num">10,742</td><td class="num">348</td><td class="num">66.09%</td><td class="num">6.63%</td></tr></tbody></table>
 <p class="note baseline" style="margin-top:33px"><strong class="lime">Interpret with care.</strong> The refinance estimate comes from 63 events. The team did not establish protected-group fairness.</p>
 </div><aside class="metric-aside"><h3>Rule-score erratum</h3><p class="note">A post-test audit changed the rule thresholds from exclusive to inclusive comparisons.</p>
 <h3>Matched comparison</h3><p class="note">On 44,873 rule-eligible test loans, logistic AUC was 0.7518 and corrected rule AUC was 0.6217.</p>
 <h3>Reproduction</h3><p class="note">The selected model checksum and primary held-out results reproduced unchanged.</p></aside></div>
-<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_review_2026-11-27.md" target="_blank" rel="noopener noreferrer">[2, 7] Group errors, matched-rule comparison and post-test erratum</a><span>Team 2B&nbsp; / &nbsp;17</span></footer></section><section class="slide appendix" id="s18" data-title="Technical references" aria-label="Slide 18: Technical references" hidden><div class="kicker">Appendix / references<span>RESL / D5</span></div><h2>Technical references</h2><p class="deck-sub">Links to the reviewed commit and the public deployment.</p><ol class="ref-list"><li><div><a href="https://github.com/HazimAli07/resl-capstone" target="_blank" rel="noopener noreferrer">RESL Capstone Team 2B. Repository and README.</a><p>Project overview, methods and deployment.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_review_2026-11-27.md" target="_blank" rel="noopener noreferrer">Team 2B. Real-data source and evaluation review.</a><p>Source mapping, cohort checks, limits and the rule erratum.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_protocol_2026-11-27.md" target="_blank" rel="noopener noreferrer">Team 2B. Real-data research protocol.</a><p>Outcome definition, vintages and candidate design.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/build_research_site.py" target="_blank" rel="noopener noreferrer">Team 2B. Public research bundle builder.</a><p>Artifact boundaries, fitted preprocessing and package validation.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_freeze_2026-11-27.md" target="_blank" rel="noopener noreferrer">Team 2B. Frozen selection before final testing.</a><p>Candidate ranking, calibration, cutoff and checksum.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/research_web/model.mjs" target="_blank" rel="noopener noreferrer">Team 2B. JavaScript predictor and package verification.</a><p>Reference implementation for browser scoring.</p></div></li><li><div><a href="https://hazimali07.github.io/resl-capstone/study.json" target="_blank" rel="noopener noreferrer">Team 2B. Published study evidence.</a><p>ROC, calibration and threshold metrics for observed test loans.</p></div></li><li><div><a href="https://hazimali07.github.io/resl-capstone/demo.json" target="_blank" rel="noopener noreferrer">Team 2B. Hosted workspace and fictional case definitions.</a><p>Purchase, refinance and missing-credit-score scenarios.</p></div></li><li><div><a href="https://www.freddiemac.com/fmac-resources/research/pdf/user_guide.pdf" target="_blank" rel="noopener noreferrer">Freddie Mac. Single-Family Loan-Level Dataset User Guide.</a><p>Release 48 source definitions and documentation.</p></div></li></ol><footer class="source"><span>RESL Capstone D5 / Sheridan College</span><span>Team 2B&nbsp; / &nbsp;18</span></footer></section>
+<footer class="source"><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_review_2026-11-27.md" target="_blank" rel="noopener noreferrer">[2, 7] Group errors, matched-rule comparison and post-test erratum</a><span>Team 2B&nbsp; / &nbsp;22</span></footer></section><section class="slide appendix" id="s23" data-title="Technical references" aria-label="Slide 23: Technical references" hidden><div class="kicker">Appendix / references<span>RESL / D5</span></div><h2>Technical references</h2><p class="deck-sub">Links to the reviewed commit and the public deployment.</p><ol class="ref-list"><li><div><a href="https://github.com/HazimAli07/resl-capstone" target="_blank" rel="noopener noreferrer">RESL Capstone Team 2B. Repository and README.</a><p>Project overview, methods and deployment.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_review_2026-11-27.md" target="_blank" rel="noopener noreferrer">Team 2B. Real-data source and evaluation review.</a><p>Source mapping, cohort checks, limits and the rule erratum.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_protocol_2026-11-27.md" target="_blank" rel="noopener noreferrer">Team 2B. Real-data research protocol.</a><p>Outcome definition, vintages and candidate design.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/build_research_site.py" target="_blank" rel="noopener noreferrer">Team 2B. Public research bundle builder.</a><p>Artifact boundaries, fitted preprocessing and package validation.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/docs/research_freeze_2026-11-27.md" target="_blank" rel="noopener noreferrer">Team 2B. Frozen selection before final testing.</a><p>Candidate ranking, calibration, cutoff and checksum.</p></div></li><li><div><a href="https://github.com/HazimAli07/resl-capstone/blob/a5a0acd79aecfb531c4cc09fdaf397300cc7c58f/resl/research_web/model.mjs" target="_blank" rel="noopener noreferrer">Team 2B. JavaScript predictor and package verification.</a><p>Reference implementation for browser scoring.</p></div></li><li><div><a href="https://hazimali07.github.io/resl-capstone/study.json" target="_blank" rel="noopener noreferrer">Team 2B. Published study evidence.</a><p>ROC, calibration and threshold metrics for observed test loans.</p></div></li><li><div><a href="https://hazimali07.github.io/resl-capstone/demo.json" target="_blank" rel="noopener noreferrer">Team 2B. Hosted workspace and fictional case definitions.</a><p>Purchase, refinance and missing-credit-score scenarios.</p></div></li><li><div><a href="https://www.freddiemac.com/fmac-resources/research/pdf/user_guide.pdf" target="_blank" rel="noopener noreferrer">Freddie Mac. Single-Family Loan-Level Dataset User Guide.</a><p>Release 48 source definitions and documentation.</p></div></li></ol><footer class="source"><span>RESL Capstone D5 / Sheridan College</span><span>Team 2B&nbsp; / &nbsp;23</span></footer></section>
 </div></main>
 <nav class="controls" aria-label="Presentation controls">
 <button id="overview" type="button" aria-haspopup="dialog">Slides</button>
 <div class="controls-title"><b>RESL</b><span id="nav-title"></span></div>
-<progress id="nav-progress" value="1" max="18" aria-label="Presentation progress"></progress>
+<progress id="nav-progress" value="1" max="23" aria-label="Presentation progress"></progress>
+<button type="button" id="notes" class="optional" title="Open presenter notes (N)">Notes</button>
 <span class="counter" id="counter" aria-live="polite"></span>
 <button id="previous" type="button" class="icon" title="Previous slide (←)" aria-label="Previous slide">‹</button>
 <button id="next" type="button" class="icon" title="Next slide (→ or Space)" aria-label="Next slide">›</button>
@@ -692,7 +801,118 @@ dialog .current{border-color:var(--lime);color:var(--lime)}
 </nav>
 <dialog id="index"><header><h2>Slides</h2><button type="button" id="close-index">Close</button></header><ol id="index-items"></ol></dialog>
 <noscript><p style="position:fixed;bottom:74px;left:1rem">Open this file in a browser with JavaScript enabled to present the deck.</p></noscript>
-<script id="evidence" type="application/json">{"roc":[[0.0,0.0],[0.0005682076458020819,0.007918552036199095],[0.001818264466566662,0.013574660633484163],[0.0024092004182008275,0.020361990950226245],[0.004477476248920405,0.029411764705882353],[0.0056820764580208195,0.03733031674208145],[0.006818491749624983,0.04524886877828054],[0.007341242783762898,0.05203619909502263],[0.008273103322878313,0.058823529411764705],[0.009727714896131643,0.06561085972850679],[0.010432292376926224,0.0746606334841629],[0.013091504159279968,0.08031674208144797],[0.014523387426701213,0.08710407239819004],[0.015023410155007046,0.09389140271493213],[0.016568934951588708,0.10067873303167421],[0.017978089913177873,0.1085972850678733],[0.019387244874767035,0.1165158371040724],[0.02095549797718078,0.12217194570135746],[0.023273785172053276,0.12895927601809956],[0.024364743851993272,0.13574660633484162],[0.026455747988544935,0.1414027149321267],[0.029046774853402426,0.14819004524886878],[0.03059229964998409,0.15610859728506787],[0.032865130233192416,0.16176470588235295],[0.03516068912223283,0.16855203619909503],[0.036842583753806994,0.1753393665158371],[0.03856993499704532,0.18212669683257918],[0.03997908995863449,0.18891402714932126],[0.04286558479930906,0.19570135746606335],[0.04488840401836447,0.20248868778280543],[0.0467521250965953,0.21040723981900453],[0.04911586890313196,0.2171945701357466],[0.05129778626301196,0.2228506787330317],[0.054911586890313197,0.22963800904977374],[0.05916178008091277,0.2398190045248869],[0.0619800900040911,0.24547511312217193],[0.06448020364562025,0.25339366515837103],[0.06709395881630983,0.26018099547511314],[0.06877585344788399,0.2680995475113122],[0.07084412927860358,0.2748868778280543],[0.07588981317332606,0.2828054298642534],[0.07763989272239648,0.2895927601809955],[0.08184462930133188,0.29524886877828055],[0.0831855993454248,0.3031674208144796],[0.08545842992863312,0.30995475113122173],[0.08791308695849812,0.3156108597285068],[0.08950406836674395,0.3223981900452489],[0.09111777808082186,0.32918552036199095],[0.09270875948906769,0.33597285067873306],[0.09457248056729851,0.3427601809954751],[0.09725442065548434,0.3506787330316742],[0.10291376880767307,0.3563348416289593],[0.10548206736669849,0.36312217194570134],[0.10714123369244057,0.37104072398190047],[0.10800490931405973,0.37895927601809953],[0.11189144961134596,0.38574660633484165],[0.11691440520023637,0.3925339366515837],[0.12296013455157052,0.39819004524886875],[0.12959679985453884,0.40497737556561086],[0.1363243783808355,0.41289592760180993],[0.14209736806218465,0.41968325791855204],[0.14439292695122505,0.4276018099547511],[0.14830219555434337,0.43552036199095023],[0.1528933133324242,0.4411764705882353],[0.15482521932815127,0.4479638009049774],[0.15868903131960543,0.45475113122171945],[0.16259829992272376,0.4604072398190045],[0.16521205509341333,0.4683257918552036],[0.16862130096822583,0.4751131221719457],[0.1726214827946725,0.4807692307692308],[0.1751897813536979,0.48755656108597284],[0.1788263102868312,0.49434389140271495],[0.1803491067775808,0.502262443438914],[0.18291740533660622,0.5090497737556561],[0.18650847765807538,0.5169683257918553],[0.19050865948452203,0.5226244343891403],[0.19396336197099867,0.5294117647058824],[0.19525887540342743,0.5361990950226244],[0.19725896631665077,0.5418552036199095],[0.2001909177689895,0.5486425339366516],[0.20171371425973908,0.5554298642533937],[0.2067139415427974,0.5633484162895928],[0.21182781035501613,0.5701357466063348],[0.21525978453566072,0.5769230769230769],[0.21903268330378653,0.582579185520362],[0.22387381244602028,0.5893665158371041],[0.23301059139051775,0.5961538461538461],[0.23641983726533025,0.6018099547511312],[0.2415109777717169,0.6085972850678733],[0.24419291785990271,0.6153846153846154],[0.251352334197009,0.6210407239819005],[0.2537842629210419,0.6278280542986425],[0.2570344106550298,0.6346153846153846],[0.25910268648574936,0.6402714932126696],[0.2700350015909814,0.6481900452488688],[0.274285194781581,0.6549773755656109],[0.2776717123505614,0.6606334841628959],[0.2863766534842493,0.667420814479638],[0.2919678167189418,0.6742081447963801],[0.298581753716078,0.6798642533936652],[0.3070139551797809,0.6866515837104072],[0.3146279376335288,0.6934389140271493],[0.3229919541797354,0.6990950226244343],[0.32892404200190917,0.7058823529411765],[0.33383335606163916,0.7126696832579186],[0.34092458748124915,0.7183257918552036],[0.34794763398336287,0.7251131221719457],[0.3546070275921633,0.7319004524886877],[0.36310741397336244,0.7375565610859729],[0.3745397518069003,0.744343891402715],[0.3792899677258057,0.751131221719457],[0.38544933860630026,0.7567873303167421],[0.39299513614255194,0.7635746606334841],[0.39744988408564025,0.7703619909502263],[0.4029274057911723,0.7771493212669683],[0.41147324878403563,0.7828054298642534],[0.41404154734306103,0.7895927601809954],[0.42136006182099184,0.7963800904977375],[0.4255193417882631,0.8020361990950227],[0.43608800400018183,0.8088235294117647],[0.4502704668394018,0.8156108597285068],[0.4585435701622801,0.8212669683257918],[0.4691122323741988,0.8280542986425339],[0.47693076958043545,0.834841628959276],[0.4993408791308696,0.8404977375565611],[0.5060911859629983,0.8472850678733032],[0.523728351288695,0.8540723981900452],[0.5346152097822628,0.8597285067873304],[0.5470021364607482,0.8665158371040724],[0.5689122232828765,0.8733031674208145],[0.5830265012046002,0.8789592760180995],[0.5902995590708668,0.8857466063348416],[0.603436519841811,0.8925339366515838],[0.6169371335060685,0.8981900452488688],[0.6244602027364881,0.9049773755656109],[0.6405063866539388,0.9117647058823529],[0.6511205054775218,0.917420814479638],[0.6707350334106096,0.9242081447963801],[0.68284922041911,0.9309954751131222],[0.7100777308059457,0.9366515837104072],[0.7225555707077594,0.9434389140271493],[0.7359425428428565,0.9502262443438914],[0.7521932815127961,0.9558823529411765],[0.7617618982681031,0.9626696832579186],[0.8181508250375017,0.9694570135746606],[0.8489249511341425,0.9751131221719457],[0.8641756443474703,0.9819004524886877],[0.8889494977044411,0.9886877828054299],[0.9648620391835993,0.994343891402715],[1.0,1.0]],"pr":[[1.0,0.01969609197451094],[1.0,0.01982907516655077],[0.997737556561086,0.01991869918699187],[0.995475113122172,0.02000955001250597],[0.995475113122172,0.020147442648472916],[0.995475113122172,0.020288184438040344],[0.9932126696832579,0.020383526024980267],[0.9932126696832579,0.020526967947069413],[0.9920814479638009,0.020648898097570163],[0.9920814479638009,0.020796281805031895],[0.9920814479638009,0.020946284840813012],[0.9909502262443439,0.02107390300230947],[0.9909502262443439,0.0212276152858216],[0.9909502262443439,0.02138358638871259],[0.9909502262443439,0.02154239622270313],[0.9898190045248869,0.021678269702450265],[0.9898190045248869,0.021841146223353803],[0.9852941176470589,0.021905887678881315],[0.9841628959276018,0.022047643182970096],[0.9841628959276018,0.022217682210531692],[0.9796380090497737,0.02228684664281854],[0.9785067873303167,0.022434899885880277],[0.9762443438914027,0.02255914259573912],[0.9739819004524887,0.02268535595721136],[0.9728506787330317,0.022840752151280144],[0.9717194570135747,0.022998045567722416],[0.9717194570135747,0.02318488529014845],[0.9683257918552036,0.0232931508340363],[0.9683257918552036,0.023486157982824375],[0.9660633484162896,0.023626404028108228],[0.9660633484162896,0.02382480122750732],[0.9660633484162896,0.024026558631555256],[0.9660633484162896,0.024231762335782992],[0.9638009049773756,0.02438396153515927],[0.9638009049773756,0.024595842956120093],[0.9604072398190046,0.024724074667287925],[0.9570135746606335,0.024854574299312534],[0.9536199095022625,0.024987402555058245],[0.9513574660633484,0.02515328248841035],[0.9490950226244343,0.025321422104183016],[0.9457013574660633,0.025462187433374958],[0.9411764705882353,0.0255748186401082],[0.9389140271493213,0.025752404591995036],[0.9366515837104072,0.025932537818284317],[0.9366515837104072,0.02617933476666245],[0.9355203619909502,0.026398952979857632],[0.9321266968325792,0.026558370399020176],[0.9298642533936652,0.026754328863429242],[0.9242081447963801,0.026854682312723924],[0.9219457013574661,0.027056636345528184],[0.920814479638009,0.02729620066396164],[0.918552036199095,0.027506775067750677],[0.915158371040724,0.027688411253336983],[0.9106334841628959,0.02783829581215202],[0.9083710407239819,0.02806122448979592],[0.9049773755656109,0.028253575843192654],[0.8993212669683258,0.028379680862456718],[0.8970588235294118,0.028615762124711317],[0.8936651583710408,0.02882054649593229],[0.8902714932126696,0.029029878273699742],[0.8857466063348416,0.02920660972061621],[0.8800904977375565,0.0293507375410269],[0.8755656108597285,0.02953522094176906],[0.8744343891402715,0.029839799266550858],[0.8721719457013575,0.030112482424621154],[0.8710407239819005,0.03043117416907086],[0.8699095022624435,0.03075876964921403],[0.8653846153846154,0.03097165991902834],[0.8631221719457014,0.03127177343333743],[0.8563348416289592,0.03141339530251473],[0.8529411764705882,0.03168599764666331],[0.8495475113122172,0.03196424771227921],[0.8484162895927602,0.03233594895231525],[0.8438914027149321,0.03258638011619272],[0.8404977375565611,0.03288774787535411],[0.8382352941176471,0.033243606998654106],[0.8382352941176471,0.03369866751557597],[0.831447963800905,0.033889708594614536],[0.829185520361991,0.034273156590452145],[0.8246606334841629,0.03457270226690695],[0.8201357466063348,0.03488260200153965],[0.8144796380090498,0.035151100912952205],[0.8144796380090498,0.035675354276087604],[0.8076923076923077,0.03591368643428399],[0.8031674208144797,0.0362633433781092],[0.7986425339366516,0.03662205622989937],[0.7895927601809954,0.03678136691784792],[0.7816742081447964,0.03699935746412508],[0.7760180995475113,0.037333333333333336],[0.7669683257918553,0.03751452442870581],[0.7613122171945701,0.03786855728111636],[0.752262443438914,0.03806307595443879],[0.746606334841629,0.0384391380314502],[0.7420814479638009,0.03888790088327702],[0.7375565610859729,0.039355344962878014],[0.7319004524886877,0.03977622033689905],[0.7273755656108597,0.04027560288130285],[0.7205882352941176,0.04066649642492339],[0.7126696832579186,0.04101028511912511],[0.7058823529411765,0.04143151185180267],[0.6979638009049773,0.041802168021680214],[0.6934389140271493,0.04239573967770938],[0.6877828054298643,0.042943918632575226],[0.6809954751131222,0.04344688221709007],[0.6753393665158371,0.044042788638878644],[0.668552036199095,0.04459031235853327],[0.6640271493212669,0.04531768702231143],[0.6549773755656109,0.04576351564969965],[0.6470588235294118,0.04631578947368421],[0.6414027149321267,0.04705784712424268],[0.6300904977375565,0.047412325502213144],[0.6187782805429864,0.04778544596837599],[0.6074660633484162,0.04818304172274562],[0.5961538461538461,0.04859830320914792],[0.5938914027149321,0.04979607322394006],[0.5871040723981901,0.05067369654364382],[0.5735294117647058,0.05100090534151494],[0.5667420814479638,0.05197634609399315],[0.5520361990950227,0.05225958449346755],[0.5328054298642534,0.052119066061746155],[0.5180995475113123,0.05242673992673993],[0.505656108597285,0.052993479549496146],[0.48642533936651583,0.05287101930406984],[0.47285067873303166,0.05337078651685393],[0.4604072398190045,0.0540432877439915],[0.4479638009049774,0.054771784232365145],[0.43665158371040724,0.05571593533487298],[0.42081447963800905,0.05613399728383884],[0.4106334841628959,0.05738223205817262],[0.40384615384615385,0.05925311203319502],[0.39819004524886875,0.061495457721872815],[0.3914027149321267,0.06381409074142383],[0.38009049773755654,0.06561218512009373],[0.3552036199095023,0.06514522821576764],[0.34728506787330315,0.06793538393449879],[0.3201357466063348,0.06709340919867236],[0.3020361990950226,0.06818181818181818],[0.2839366515837104,0.069432918395574],[0.27262443438914025,0.07272178636089319],[0.248868778280543,0.07301692665117823],[0.2330316742081448,0.07598672076724455],[0.22058823529411764,0.08091286307053942],[0.19796380090497737,0.08297771455666192],[0.17647058823529413,0.08628318584070796],[0.15723981900452488,0.09223623092236231],[0.13574660633484162,0.0995850622406639],[0.11085972850678733,0.1084070796460177],[0.07805429864253394,0.11442786069651742],[0.042986425339366516,0.12582781456953643],[0.0,1.0]],"calibration":[{"mean_probability":0.03245018655188344,"n":4489,"observed_rate":0.0020049008687903764},{"mean_probability":0.048342825611680205,"n":4489,"observed_rate":0.004678102027177545},{"mean_probability":0.05990371986010792,"n":4488,"observed_rate":0.006016042780748663},{"mean_probability":0.07119940739371336,"n":4488,"observed_rate":0.009135472370766489},{"mean_probability":0.08278601853928377,"n":4488,"observed_rate":0.009581105169340463},{"mean_probability":0.09582625355808687,"n":4488,"observed_rate":0.015151515151515152},{"mean_probability":0.11138553053621793,"n":4488,"observed_rate":0.017379679144385027},{"mean_probability":0.1310561954161829,"n":4488,"observed_rate":0.028966131907308377},{"mean_probability":0.15923083756092896,"n":4488,"observed_rate":0.03609625668449198},{"mean_probability":0.2230623340000092,"n":4488,"observed_rate":0.0679590017825312}],"cutoff":{"accuracy":0.771623367942605,"cutoff":0.13493830239687593,"false_negative":360,"false_positive":9890,"flagged":10414,"precision":0.05031688112156712,"recall":0.5927601809954751,"review_fraction":0.23203065817031326,"specificity":0.7752170553206964,"true_negative":34108,"true_positive":524},"prevalence":0.01969609197451094,"cohorts":[{"year":2016,"count":38914,"events":330},{"year":2019,"count":22957,"events":2290},{"year":2022,"count":44882,"events":884}],"cases":{"Missing credit score":{"credit_score":"","dti":35,"loan_purpose":"purchase","ltv":80,"occupancy":"primary","original_balance":200000,"original_rate":4.0,"original_term":360,"property_type":"single_family"},"Purchase example":{"credit_score":740,"dti":28,"loan_purpose":"purchase","ltv":70,"occupancy":"primary","original_balance":250000,"original_rate":4.5,"original_term":360,"property_type":"single_family"},"Refinance example":{"credit_score":660,"dti":44,"loan_purpose":"refinance","ltv":90,"occupancy":"primary","original_balance":350000,"original_rate":5.5,"original_term":300,"property_type":"condo"}},"results":{"Purchase example":{"probability":0.06782484383398801,"review_priority":false,"missing_fields":[]},"Refinance example":{"probability":0.17874631607724056,"review_priority":true,"missing_fields":[]},"Missing credit score":{"probability":0.06655446724305288,"review_priority":false,"missing_fields":["credit_score"]},"Invalid DTI":"dti: outside selected-source bounds (0–65 percent)"}}</script>
+<script id="evidence" type="application/json">{"roc":[[0.0,0.0],[0.0005682076458020819,0.007918552036199095],[0.001818264466566662,0.013574660633484163],[0.0024092004182008275,0.020361990950226245],[0.004477476248920405,0.029411764705882353],[0.0056820764580208195,0.03733031674208145],[0.006818491749624983,0.04524886877828054],[0.007341242783762898,0.05203619909502263],[0.008273103322878313,0.058823529411764705],[0.009727714896131643,0.06561085972850679],[0.010432292376926224,0.0746606334841629],[0.013091504159279968,0.08031674208144797],[0.014523387426701213,0.08710407239819004],[0.015023410155007046,0.09389140271493213],[0.016568934951588708,0.10067873303167421],[0.017978089913177873,0.1085972850678733],[0.019387244874767035,0.1165158371040724],[0.02095549797718078,0.12217194570135746],[0.023273785172053276,0.12895927601809956],[0.024364743851993272,0.13574660633484162],[0.026455747988544935,0.1414027149321267],[0.029046774853402426,0.14819004524886878],[0.03059229964998409,0.15610859728506787],[0.032865130233192416,0.16176470588235295],[0.03516068912223283,0.16855203619909503],[0.036842583753806994,0.1753393665158371],[0.03856993499704532,0.18212669683257918],[0.03997908995863449,0.18891402714932126],[0.04286558479930906,0.19570135746606335],[0.04488840401836447,0.20248868778280543],[0.0467521250965953,0.21040723981900453],[0.04911586890313196,0.2171945701357466],[0.05129778626301196,0.2228506787330317],[0.054911586890313197,0.22963800904977374],[0.05916178008091277,0.2398190045248869],[0.0619800900040911,0.24547511312217193],[0.06448020364562025,0.25339366515837103],[0.06709395881630983,0.26018099547511314],[0.06877585344788399,0.2680995475113122],[0.07084412927860358,0.2748868778280543],[0.07588981317332606,0.2828054298642534],[0.07763989272239648,0.2895927601809955],[0.08184462930133188,0.29524886877828055],[0.0831855993454248,0.3031674208144796],[0.08545842992863312,0.30995475113122173],[0.08791308695849812,0.3156108597285068],[0.08950406836674395,0.3223981900452489],[0.09111777808082186,0.32918552036199095],[0.09270875948906769,0.33597285067873306],[0.09457248056729851,0.3427601809954751],[0.09725442065548434,0.3506787330316742],[0.10291376880767307,0.3563348416289593],[0.10548206736669849,0.36312217194570134],[0.10714123369244057,0.37104072398190047],[0.10800490931405973,0.37895927601809953],[0.11189144961134596,0.38574660633484165],[0.11691440520023637,0.3925339366515837],[0.12296013455157052,0.39819004524886875],[0.12959679985453884,0.40497737556561086],[0.1363243783808355,0.41289592760180993],[0.14209736806218465,0.41968325791855204],[0.14439292695122505,0.4276018099547511],[0.14830219555434337,0.43552036199095023],[0.1528933133324242,0.4411764705882353],[0.15482521932815127,0.4479638009049774],[0.15868903131960543,0.45475113122171945],[0.16259829992272376,0.4604072398190045],[0.16521205509341333,0.4683257918552036],[0.16862130096822583,0.4751131221719457],[0.1726214827946725,0.4807692307692308],[0.1751897813536979,0.48755656108597284],[0.1788263102868312,0.49434389140271495],[0.1803491067775808,0.502262443438914],[0.18291740533660622,0.5090497737556561],[0.18650847765807538,0.5169683257918553],[0.19050865948452203,0.5226244343891403],[0.19396336197099867,0.5294117647058824],[0.19525887540342743,0.5361990950226244],[0.19725896631665077,0.5418552036199095],[0.2001909177689895,0.5486425339366516],[0.20171371425973908,0.5554298642533937],[0.2067139415427974,0.5633484162895928],[0.21182781035501613,0.5701357466063348],[0.21525978453566072,0.5769230769230769],[0.21903268330378653,0.582579185520362],[0.22387381244602028,0.5893665158371041],[0.23301059139051775,0.5961538461538461],[0.23641983726533025,0.6018099547511312],[0.2415109777717169,0.6085972850678733],[0.24419291785990271,0.6153846153846154],[0.251352334197009,0.6210407239819005],[0.2537842629210419,0.6278280542986425],[0.2570344106550298,0.6346153846153846],[0.25910268648574936,0.6402714932126696],[0.2700350015909814,0.6481900452488688],[0.274285194781581,0.6549773755656109],[0.2776717123505614,0.6606334841628959],[0.2863766534842493,0.667420814479638],[0.2919678167189418,0.6742081447963801],[0.298581753716078,0.6798642533936652],[0.3070139551797809,0.6866515837104072],[0.3146279376335288,0.6934389140271493],[0.3229919541797354,0.6990950226244343],[0.32892404200190917,0.7058823529411765],[0.33383335606163916,0.7126696832579186],[0.34092458748124915,0.7183257918552036],[0.34794763398336287,0.7251131221719457],[0.3546070275921633,0.7319004524886877],[0.36310741397336244,0.7375565610859729],[0.3745397518069003,0.744343891402715],[0.3792899677258057,0.751131221719457],[0.38544933860630026,0.7567873303167421],[0.39299513614255194,0.7635746606334841],[0.39744988408564025,0.7703619909502263],[0.4029274057911723,0.7771493212669683],[0.41147324878403563,0.7828054298642534],[0.41404154734306103,0.7895927601809954],[0.42136006182099184,0.7963800904977375],[0.4255193417882631,0.8020361990950227],[0.43608800400018183,0.8088235294117647],[0.4502704668394018,0.8156108597285068],[0.4585435701622801,0.8212669683257918],[0.4691122323741988,0.8280542986425339],[0.47693076958043545,0.834841628959276],[0.4993408791308696,0.8404977375565611],[0.5060911859629983,0.8472850678733032],[0.523728351288695,0.8540723981900452],[0.5346152097822628,0.8597285067873304],[0.5470021364607482,0.8665158371040724],[0.5689122232828765,0.8733031674208145],[0.5830265012046002,0.8789592760180995],[0.5902995590708668,0.8857466063348416],[0.603436519841811,0.8925339366515838],[0.6169371335060685,0.8981900452488688],[0.6244602027364881,0.9049773755656109],[0.6405063866539388,0.9117647058823529],[0.6511205054775218,0.917420814479638],[0.6707350334106096,0.9242081447963801],[0.68284922041911,0.9309954751131222],[0.7100777308059457,0.9366515837104072],[0.7225555707077594,0.9434389140271493],[0.7359425428428565,0.9502262443438914],[0.7521932815127961,0.9558823529411765],[0.7617618982681031,0.9626696832579186],[0.8181508250375017,0.9694570135746606],[0.8489249511341425,0.9751131221719457],[0.8641756443474703,0.9819004524886877],[0.8889494977044411,0.9886877828054299],[0.9648620391835993,0.994343891402715],[1.0,1.0]],"pr":[[1.0,0.01969609197451094],[1.0,0.01982907516655077],[0.997737556561086,0.01991869918699187],[0.995475113122172,0.02000955001250597],[0.995475113122172,0.020147442648472916],[0.995475113122172,0.020288184438040344],[0.9932126696832579,0.020383526024980267],[0.9932126696832579,0.020526967947069413],[0.9920814479638009,0.020648898097570163],[0.9920814479638009,0.020796281805031895],[0.9920814479638009,0.020946284840813012],[0.9909502262443439,0.02107390300230947],[0.9909502262443439,0.0212276152858216],[0.9909502262443439,0.02138358638871259],[0.9909502262443439,0.02154239622270313],[0.9898190045248869,0.021678269702450265],[0.9898190045248869,0.021841146223353803],[0.9852941176470589,0.021905887678881315],[0.9841628959276018,0.022047643182970096],[0.9841628959276018,0.022217682210531692],[0.9796380090497737,0.02228684664281854],[0.9785067873303167,0.022434899885880277],[0.9762443438914027,0.02255914259573912],[0.9739819004524887,0.02268535595721136],[0.9728506787330317,0.022840752151280144],[0.9717194570135747,0.022998045567722416],[0.9717194570135747,0.02318488529014845],[0.9683257918552036,0.0232931508340363],[0.9683257918552036,0.023486157982824375],[0.9660633484162896,0.023626404028108228],[0.9660633484162896,0.02382480122750732],[0.9660633484162896,0.024026558631555256],[0.9660633484162896,0.024231762335782992],[0.9638009049773756,0.02438396153515927],[0.9638009049773756,0.024595842956120093],[0.9604072398190046,0.024724074667287925],[0.9570135746606335,0.024854574299312534],[0.9536199095022625,0.024987402555058245],[0.9513574660633484,0.02515328248841035],[0.9490950226244343,0.025321422104183016],[0.9457013574660633,0.025462187433374958],[0.9411764705882353,0.0255748186401082],[0.9389140271493213,0.025752404591995036],[0.9366515837104072,0.025932537818284317],[0.9366515837104072,0.02617933476666245],[0.9355203619909502,0.026398952979857632],[0.9321266968325792,0.026558370399020176],[0.9298642533936652,0.026754328863429242],[0.9242081447963801,0.026854682312723924],[0.9219457013574661,0.027056636345528184],[0.920814479638009,0.02729620066396164],[0.918552036199095,0.027506775067750677],[0.915158371040724,0.027688411253336983],[0.9106334841628959,0.02783829581215202],[0.9083710407239819,0.02806122448979592],[0.9049773755656109,0.028253575843192654],[0.8993212669683258,0.028379680862456718],[0.8970588235294118,0.028615762124711317],[0.8936651583710408,0.02882054649593229],[0.8902714932126696,0.029029878273699742],[0.8857466063348416,0.02920660972061621],[0.8800904977375565,0.0293507375410269],[0.8755656108597285,0.02953522094176906],[0.8744343891402715,0.029839799266550858],[0.8721719457013575,0.030112482424621154],[0.8710407239819005,0.03043117416907086],[0.8699095022624435,0.03075876964921403],[0.8653846153846154,0.03097165991902834],[0.8631221719457014,0.03127177343333743],[0.8563348416289592,0.03141339530251473],[0.8529411764705882,0.03168599764666331],[0.8495475113122172,0.03196424771227921],[0.8484162895927602,0.03233594895231525],[0.8438914027149321,0.03258638011619272],[0.8404977375565611,0.03288774787535411],[0.8382352941176471,0.033243606998654106],[0.8382352941176471,0.03369866751557597],[0.831447963800905,0.033889708594614536],[0.829185520361991,0.034273156590452145],[0.8246606334841629,0.03457270226690695],[0.8201357466063348,0.03488260200153965],[0.8144796380090498,0.035151100912952205],[0.8144796380090498,0.035675354276087604],[0.8076923076923077,0.03591368643428399],[0.8031674208144797,0.0362633433781092],[0.7986425339366516,0.03662205622989937],[0.7895927601809954,0.03678136691784792],[0.7816742081447964,0.03699935746412508],[0.7760180995475113,0.037333333333333336],[0.7669683257918553,0.03751452442870581],[0.7613122171945701,0.03786855728111636],[0.752262443438914,0.03806307595443879],[0.746606334841629,0.0384391380314502],[0.7420814479638009,0.03888790088327702],[0.7375565610859729,0.039355344962878014],[0.7319004524886877,0.03977622033689905],[0.7273755656108597,0.04027560288130285],[0.7205882352941176,0.04066649642492339],[0.7126696832579186,0.04101028511912511],[0.7058823529411765,0.04143151185180267],[0.6979638009049773,0.041802168021680214],[0.6934389140271493,0.04239573967770938],[0.6877828054298643,0.042943918632575226],[0.6809954751131222,0.04344688221709007],[0.6753393665158371,0.044042788638878644],[0.668552036199095,0.04459031235853327],[0.6640271493212669,0.04531768702231143],[0.6549773755656109,0.04576351564969965],[0.6470588235294118,0.04631578947368421],[0.6414027149321267,0.04705784712424268],[0.6300904977375565,0.047412325502213144],[0.6187782805429864,0.04778544596837599],[0.6074660633484162,0.04818304172274562],[0.5961538461538461,0.04859830320914792],[0.5938914027149321,0.04979607322394006],[0.5871040723981901,0.05067369654364382],[0.5735294117647058,0.05100090534151494],[0.5667420814479638,0.05197634609399315],[0.5520361990950227,0.05225958449346755],[0.5328054298642534,0.052119066061746155],[0.5180995475113123,0.05242673992673993],[0.505656108597285,0.052993479549496146],[0.48642533936651583,0.05287101930406984],[0.47285067873303166,0.05337078651685393],[0.4604072398190045,0.0540432877439915],[0.4479638009049774,0.054771784232365145],[0.43665158371040724,0.05571593533487298],[0.42081447963800905,0.05613399728383884],[0.4106334841628959,0.05738223205817262],[0.40384615384615385,0.05925311203319502],[0.39819004524886875,0.061495457721872815],[0.3914027149321267,0.06381409074142383],[0.38009049773755654,0.06561218512009373],[0.3552036199095023,0.06514522821576764],[0.34728506787330315,0.06793538393449879],[0.3201357466063348,0.06709340919867236],[0.3020361990950226,0.06818181818181818],[0.2839366515837104,0.069432918395574],[0.27262443438914025,0.07272178636089319],[0.248868778280543,0.07301692665117823],[0.2330316742081448,0.07598672076724455],[0.22058823529411764,0.08091286307053942],[0.19796380090497737,0.08297771455666192],[0.17647058823529413,0.08628318584070796],[0.15723981900452488,0.09223623092236231],[0.13574660633484162,0.0995850622406639],[0.11085972850678733,0.1084070796460177],[0.07805429864253394,0.11442786069651742],[0.042986425339366516,0.12582781456953643],[0.0,1.0]],"calibration":[{"mean_probability":0.03245018655188344,"n":4489,"observed_rate":0.0020049008687903764},{"mean_probability":0.048342825611680205,"n":4489,"observed_rate":0.004678102027177545},{"mean_probability":0.05990371986010792,"n":4488,"observed_rate":0.006016042780748663},{"mean_probability":0.07119940739371336,"n":4488,"observed_rate":0.009135472370766489},{"mean_probability":0.08278601853928377,"n":4488,"observed_rate":0.009581105169340463},{"mean_probability":0.09582625355808687,"n":4488,"observed_rate":0.015151515151515152},{"mean_probability":0.11138553053621793,"n":4488,"observed_rate":0.017379679144385027},{"mean_probability":0.1310561954161829,"n":4488,"observed_rate":0.028966131907308377},{"mean_probability":0.15923083756092896,"n":4488,"observed_rate":0.03609625668449198},{"mean_probability":0.2230623340000092,"n":4488,"observed_rate":0.0679590017825312}],"cutoff":{"accuracy":0.771623367942605,"cutoff":0.13493830239687593,"false_negative":360,"false_positive":9890,"flagged":10414,"precision":0.05031688112156712,"recall":0.5927601809954751,"review_fraction":0.23203065817031326,"specificity":0.7752170553206964,"true_negative":34108,"true_positive":524},"prevalence":0.01969609197451094,"presenters":[["Hazim",40,"Introduce Team 2B and pronounce RESL as residential real estate secured lending. Our research question is whether the information available at origination helps us rank serious repayment problems within 24 months. Point to the houses as you relate the model to mortgages already acquired by Freddie Mac. The site is an academic prototype, so we will show how it calculates, what the held-out evidence supports, and what would need further validation."],["Hazim",80,"Start with the contrast the audience needs for the rest of the talk. ROC AUC is 0.7518 on 44,882 eligible 2022 loans, including 884 events. AUC describes how often an event loan generally ranks above a non-event loan across operating points. The average model estimate is 10.15%, while 1.97% actually experienced an event. Pause on the difference of 8.18 percentage points. A model can be useful for comparing scores while its absolute estimates are badly calibrated. We built the application to display both pieces of evidence and let people examine the distinction. We did not use it to approve, reject or price applications. Mention that all applications we show in the browser are fictional profiles."],["Hazim",40,"Introduce the workstreams in project order. I’ll introduce the system and return for the live sensitivity demo. Mannan will walk through the dataset, the label design and how data reach the browser artifact. Sweta will cover selection, the freeze and the model calculations. Tommy will explain the final test and how moving through operating points changes what gets reviewed. Hand off to Mannan."],["Mannan",80,"Let the three bars build. Each outline represents the same 50,000-loan Standard sample from Freddie Mac. Each solid section is the observed-outcome subset after the label rules. The periods are 2016 for training, 2019 for validation and 2022 for final testing. Walk across the table. Notice that the validation cohort is much smaller after exclusions. It had 24,289 early payoffs, so treating early payoff as a negative would substantially change the population. The source check streamed about 7.55 million performance records rather than assuming the study unit was a row. The study unit is a loan. The archive checks and duplicate and orphan checks operated on the source files before we built model inputs."],["Mannan",90,"Use the timeline as the verbal anchor. Month one starts at the recorded first-payment month. The outcome is a qualifying serious payment problem during the first 24 scheduled months and visible by the split’s reporting cutoff. Explain the asymmetry: a known qualifying event gives a positive label, but the negative label requires known follow-up across all 24 months. An early payoff or incomplete follow-up can leave the loan censored. Treating unknown as zero would quietly change the definition of the outcome. The construction uses later performance only to calculate labels. It is deliberately outside the set of potential predictors. Point out 2019 is split again by first-payment months, and the held-out 2022 cohort is separated by loan vintage. The next slide shows the real counts behind that distinction."],["Mannan",80,"Walk through the 2022 reconciliation starting at 50,000. Add 884 known events and 43,998 complete no-event trajectories to get 44,882 labeled loans. The remainder is 5,118. Early payoff is the largest exclusion bucket. The table separates incomplete follow-up and noncredit exits from 40 ambiguous records, which combine 23 calendar and 17 performance flags. At ingestion, the origination identifier is a join key and a loan-month pair is unique. Give two examples of event codes: 03 or worse for delinquency and RA for REO acquisition. Explain that these rules make the cohort reproducible. They also limit the estimand to the observed-outcome population. The public report gives aggregate counts while loan-level inputs stay out of the repo."],["Mannan",60,"Follow the four boxes from left to right. Python prepares the cohort and trains the candidates. The freeze includes feature order, preprocessing, coefficients, calibration and a review cutoff. The public package carries those values plus aggregate study evidence and a checksum. JavaScript validates input and performs inference locally from that bundle. Point to the origin-only input list. The deployment does not send the sample fields to a model server. Volunteers enter fictional inputs. Hand off to Sweta for the candidate comparison."],["Sweta",75,"Point to the winner and show that lower Brier is the selection direction. Brier averages squared probability error for a binary label. The seven learned candidates include three strengths of logistic regularization and four combinations of forest settings. They share the same loan subset. C equals 0.1 has the lowest Brier at 0.088052 and AUC of about 0.6505 in validation. Say these are comparison-set values. The later 0.7518 number is from a different vintage. The simple rule score is reported separately because it is a benchmark rather than another fitted probability model. Close by noting the margins are modest and a narrow validation win does not establish robust out-of-time calibration."],["Sweta",70,"Start with the matching sample counts. Training learns the transformations and model weights. The first 7,657 2019 validation loans fit the sigmoid calibration, and the later 15,300 compare the calibrated candidates and select the review cutoff. The selected model and cutoff are written to a public freeze record. The model checksum ties the reported test to the exact estimator artifact. The held-out code verifies the model checksum and that the freeze has not already been used. Then it reads the 2022 labels. Explain why this order matters: learning from test metrics and then choosing a cutoff based on them would turn the final test into another tuning set."],["Sweta",80,"The three equations mirror the actual calculation. A numeric field has a scaled value and a missing flag. For a blank credit score, use the stored training median of 758, subtract the mean of 749.30 and divide by 46.57. The resulting scaled value is roughly 0.187 and a flag records that the field was missing. Categorical fields have known-level one-hot slots and missing and unknown slots. The estimator forms beta zero plus the weighted sum, and a sigmoid gives q. The final calibration fits a new linear transformation on the raw logit and applies the sigmoid again. Make clear which data fit the underlying weights and which data fit the calibration parameters."],["Sweta",75,"Read one snippet rather than the whole block. Highlight the conditional expression that substitutes the training median and appends a missing indicator in the same feature order as Python. Then highlight the reducer that calculates the logit. The separate integrity snippet hashes the exact model bytes and compares them to the manifest before use. Explain that the Python and browser score comparison used 49,960 normalized applications and observed a maximum absolute difference of about 2.22 times ten to the minus sixteen. That figure is software agreement, not predictive error. The calibration results on the later observed outcomes are how we assess prediction quality."],["Sweta",90,"Walk through the actual fictional purchase preset. It has FICO 740, DTI 28 percent, LTV 70 percent, a 250,000 USD original balance, a 4.5 percent annual rate and a 360 month term. Its categorical fields are purchase, primary and single-family. Count the dimensions: six numeric values doubled is twelve inputs. The categorical one-hot branches plus missing and unknown are five, five and seven. The raw logit is about minus 5.1972. The raw sigmoid is about 0.550 percent. Show how the stored calibration constants shift the logit to about minus 2.6206, which becomes 6.78 percent. Explain that the model estimate remains below the frozen operating cutoff. Ask the audience to keep the 6.78 figure in mind for the browser demonstration. Hand off to Tommy."],["Tommy",90,"Let the ROC curve finish drawing. The x-axis is false positive rate and the y-axis is event recall. The diagonal gives chance ranking. The 95 percent bootstrap interval for AUC is 0.7366 to 0.7670, conditional on the evaluated cohort and model. Drag the point to a lower false-positive area and read the flagged count and recall. Explain that each snapped point has a corresponding confusion count. Click Frozen to restore the actual study policy, then switch once to precision–recall. Average precision is 0.0615 against the baseline event rate of 0.0197. It is informative that ranking exceeds the base rate, but many flagged loans have no observed event. Switch back for continuity if time allows."],["Tommy",80,"Drag to score group ten and read 22.31 percent estimated versus about 6.80 percent observed. Then drag to a middle group so the visual shows the gap is not specific to only one group. Each dot is one equal-frequency group with around 4,488 loans. The ideal reference line is where estimated and observed rates match. All ten groups lie below it. The model’s Brier score is 0.02695. The frozen constant training-prevalence baseline is better on that loss at 0.01943. Explain that this does not contradict ROC AUC: ranking and probability accuracy are different questions. AUC says nothing about whether a 22 percent estimate reflects a 22 percent event frequency."],["Tommy",70,"Read the confusion matrix using event columns and flag rows out loud. The frozen cutoff captures 524 of 884 events. That is 59.28 percent recall. It also flags 9,890 loans with no observed event. Of the 10,414 total flags, only 5.03 percent are observed events. The intended review volume in selection was 10 percent. With the same frozen cutoff the test flags 23.2 percent, indicating significant workload drift. Show why accuracy is not the lead metric here: an always-negative rule can be correct almost 98 percent of the time because events are rare, while it captures none of them."],["Tommy",100,"Click the approximately 10 percent capacity button. Point out that it uses the nearest public sampled operating point at or below that load. It flags 4,464 loans and captures 303 events. Now click about 30 percent and read the new capture and precision figures. The higher review capacity recovers more events while adding substantially more reviews. Return to the frozen setting and use the table to describe both trade-offs. The equivalent numeric thresholds for these exploratory samples are not public, and this slide does not select a new operational cutoff. It is a view of the trade-off on an already-open test cohort. Any revised review policy needs capacity planning and fresh data before its held-out evaluation. Leave time to move the slider once if the audience asks how continuous the relationship looks."],["Tommy",70,"Click Purchase first and confirm the 6.78 percent estimate from the calculation. Then select Refinance. Its displayed estimate is 17.87 percent and it passes the research review threshold. Mention several inputs changed between those cases. We cannot attribute that difference to the purpose field alone. Show Missing Credit and explain that the model imputes and flags the field. Select Invalid DTI to show the validation layer rejecting the fictional 80 percent value. No model estimate is returned. Hand the presentation back to Hazim for the controlled example."],["Hazim",120,"Start with the same purchase baseline. Move DTI upward a few increments while keeping FICO and LTV fixed. Read the estimate and percentage-point delta on the right. Restore the preset, then lower FICO and hold the other inputs constant. Compare the new raw sigmoid, the recalibrated estimate and the review threshold indicator. Move LTV once as an optional third example. Explain why changing one value is more informative than switching to an entirely new profile: it isolates the response of this fitted model to the chosen field in this example. It does not establish the economic effect of changing a real borrower’s attributes. The same original browser predictor and offline public model bundle run in this presentation. Conclude by showing reset returns to 6.78 percent and carry the calibration caveat into the next slide."],["Hazim",65,"Summarize the limits in three parts. The retrospective evaluation supports some ranking performance for observed outcomes. It also exposes poor probability calibration and a review workload that did not transfer. The prototype makes these issues visible and can be audited. Group metrics are descriptive, and protected-group fairness has not been established. The data are corrected historical U.S. acquired-loan records, so Canadian applicability and historical point-in-time reconstruction need separate work. A revised analysis needs a new calibration split, another untouched vintage and a policy with documented review capacity."],["Hazim",45,"Close on the three deliverables. We assembled a documented and reproducible cohort protocol. We evaluated a frozen model on a later vintage and reported where ranking, absolute estimates and workload diverged. We also delivered a browser workspace that makes the inference and checks visible. Point to the live demo and public study evidence. The appendix records verification checks, subgroup errors and source links for questions. Finish at the 25-minute mark."]],"model":{"calibration":{"intercept":0.0049730327672755795,"method":"sigmoid_on_logit","slope":0.5051922016323875},"estimator":{"coefficients":[-0.7421784685128816,0.0,0.32428193869729965,0.15237625502499968,0.26780634028596323,0.0,-0.23576958954369667,0.0,0.23722259898944614,0.0,0.011350181433383275,0.0,0.11929580776317568,-0.11572268882829138,-0.22920045213893828,0.0,0.0,-0.1662863591009562,0.346993272753605,-0.4063342468567033,0.0,0.0,-0.1960207702778088,-0.111163405564765,-0.25918609530234243,0.36409822007437087,-0.023355282133511117,0.0,0.0],"intercept":-5.628433369449727},"family":"logistic_regression","features":["credit_score","dti","ltv","original_balance","original_rate","original_term","loan_purpose","occupancy","property_type"],"format":"resl-calibrated-research-v1","model_name":"logistic-C-0.1","population":"Observed-outcome conditional cohort; early payoff and incomplete follow-up censored","preprocessing":{"categories":{"loan_purpose":["cash_out","purchase","refinance"],"occupancy":["investment","primary","second_home"],"property_type":["condo","cooperative","manufactured","pud","single_family"]},"feature_names":["credit_score:scaled","credit_score:missing","dti:scaled","dti:missing","ltv:scaled","ltv:missing","original_balance:scaled","original_balance:missing","original_rate:scaled","original_rate:missing","original_term:scaled","original_term:missing","loan_purpose:value:8:cash_out","loan_purpose:value:8:purchase","loan_purpose:value:9:refinance","loan_purpose:missing","loan_purpose:unknown","occupancy:value:10:investment","occupancy:value:7:primary","occupancy:value:11:second_home","occupancy:missing","occupancy:unknown","property_type:value:5:condo","property_type:value:11:cooperative","property_type:value:12:manufactured","property_type:value:3:pud","property_type:value:13:single_family","property_type:missing","property_type:unknown"],"fit_split":"train","numeric":{"credit_score":{"mean":749.2958318343012,"median":758.0,"scale":46.567232343427165},"dti":{"mean":34.070565863185486,"median":35.0,"scale":9.125636006126374},"ltv":{"mean":73.50714395847253,"median":78.0,"scale":17.37336764489705},"original_balance":{"mean":231924.01192372924,"median":212000.0,"scale":117674.89603125188},"original_rate":{"mean":3.7691347843963614,"median":3.75,"scale":0.46275477252501296},"original_term":{"mean":316.8223261551113,"median":360.0,"scale":74.99061179921915}},"training_count":38914,"version":"mannan-preprocessing-v1"},"protocol":"docs/research_protocol_2026-11-27.md","purpose":"noncommercial_academic_research","release":"Current Clarity samples downloaded 2026-11-07; General User Guide Release 48, October 2026; portal performance through 2026-06-30","review_cutoff":0.13493830239687593,"study":"Freddie Mac 2016 train / 2019 validation / sealed 2022 test","synthetic":false,"target":"Serious payment problem in 24 scheduled payment months","training_ranges":{"credit_score":[456.0,832.0],"dti":[1.0,50.0],"ltv":[3.0,260.0],"original_balance":[11000.0,968000.0],"original_rate":[2.25,5.625],"original_term":[96.0,360.0]}},"points":[{"tp":0,"fp":0},{"tp":7,"fp":25},{"tp":12,"fp":80},{"tp":18,"fp":106},{"tp":26,"fp":197},{"tp":33,"fp":250},{"tp":40,"fp":300},{"tp":46,"fp":323},{"tp":52,"fp":364},{"tp":58,"fp":428},{"tp":66,"fp":459},{"tp":71,"fp":576},{"tp":77,"fp":639},{"tp":83,"fp":661},{"tp":89,"fp":729},{"tp":96,"fp":791},{"tp":103,"fp":853},{"tp":108,"fp":922},{"tp":114,"fp":1024},{"tp":120,"fp":1072},{"tp":125,"fp":1164},{"tp":131,"fp":1278},{"tp":138,"fp":1346},{"tp":143,"fp":1446},{"tp":149,"fp":1547},{"tp":155,"fp":1621},{"tp":161,"fp":1697},{"tp":167,"fp":1759},{"tp":173,"fp":1886},{"tp":179,"fp":1975},{"tp":186,"fp":2057},{"tp":192,"fp":2161},{"tp":197,"fp":2257},{"tp":203,"fp":2416},{"tp":212,"fp":2603},{"tp":217,"fp":2727},{"tp":224,"fp":2837},{"tp":230,"fp":2952},{"tp":237,"fp":3026},{"tp":243,"fp":3117},{"tp":250,"fp":3339},{"tp":256,"fp":3416},{"tp":261,"fp":3601},{"tp":268,"fp":3660},{"tp":274,"fp":3760},{"tp":279,"fp":3868},{"tp":285,"fp":3938},{"tp":291,"fp":4009},{"tp":297,"fp":4079},{"tp":303,"fp":4161},{"tp":310,"fp":4279},{"tp":315,"fp":4528},{"tp":321,"fp":4641},{"tp":328,"fp":4714},{"tp":335,"fp":4752},{"tp":341,"fp":4923},{"tp":347,"fp":5144},{"tp":352,"fp":5410},{"tp":358,"fp":5702},{"tp":365,"fp":5998},{"tp":371,"fp":6252},{"tp":378,"fp":6353},{"tp":385,"fp":6525},{"tp":390,"fp":6727},{"tp":396,"fp":6812},{"tp":402,"fp":6982},{"tp":407,"fp":7154},{"tp":414,"fp":7269},{"tp":420,"fp":7419},{"tp":425,"fp":7595},{"tp":431,"fp":7708},{"tp":437,"fp":7868},{"tp":444,"fp":7935},{"tp":450,"fp":8048},{"tp":457,"fp":8206},{"tp":462,"fp":8382},{"tp":468,"fp":8534},{"tp":474,"fp":8591},{"tp":479,"fp":8679},{"tp":485,"fp":8808},{"tp":491,"fp":8875},{"tp":498,"fp":9095},{"tp":504,"fp":9320},{"tp":510,"fp":9471},{"tp":515,"fp":9637},{"tp":521,"fp":9850},{"tp":524,"fp":9890,"frozen":true},{"tp":527,"fp":10252},{"tp":532,"fp":10402},{"tp":538,"fp":10626},{"tp":544,"fp":10744},{"tp":549,"fp":11059},{"tp":555,"fp":11166},{"tp":561,"fp":11309},{"tp":566,"fp":11400},{"tp":573,"fp":11881},{"tp":579,"fp":12068},{"tp":584,"fp":12217},{"tp":590,"fp":12600},{"tp":596,"fp":12846},{"tp":601,"fp":13137},{"tp":607,"fp":13508},{"tp":613,"fp":13843},{"tp":618,"fp":14211},{"tp":624,"fp":14472},{"tp":630,"fp":14688},{"tp":635,"fp":15000},{"tp":641,"fp":15309},{"tp":647,"fp":15602},{"tp":652,"fp":15976},{"tp":658,"fp":16479},{"tp":664,"fp":16688},{"tp":669,"fp":16959},{"tp":675,"fp":17291},{"tp":681,"fp":17487},{"tp":687,"fp":17728},{"tp":692,"fp":18104},{"tp":698,"fp":18217},{"tp":704,"fp":18539},{"tp":709,"fp":18722},{"tp":715,"fp":19187},{"tp":721,"fp":19811},{"tp":726,"fp":20175},{"tp":732,"fp":20640},{"tp":738,"fp":20984},{"tp":743,"fp":21970},{"tp":749,"fp":22267},{"tp":755,"fp":23043},{"tp":760,"fp":23522},{"tp":766,"fp":24067},{"tp":772,"fp":25031},{"tp":777,"fp":25652},{"tp":783,"fp":25972},{"tp":789,"fp":26550},{"tp":794,"fp":27144},{"tp":800,"fp":27475},{"tp":806,"fp":28181},{"tp":811,"fp":28648},{"tp":817,"fp":29511},{"tp":823,"fp":30044},{"tp":828,"fp":31242},{"tp":834,"fp":31791},{"tp":840,"fp":32380},{"tp":845,"fp":33095},{"tp":851,"fp":33516},{"tp":857,"fp":35997},{"tp":862,"fp":37351},{"tp":868,"fp":38022},{"tp":874,"fp":39112},{"tp":879,"fp":42452},{"tp":884,"fp":43998}],"pointPresets":{"frozen":86,"ten":49,"thirty":99},"counts":{"n":44882,"positives":884},"cohorts":[{"year":2016,"count":38914,"events":330},{"year":2019,"count":22957,"events":2290},{"year":2022,"count":44882,"events":884}],"cases":{"Missing credit score":{"credit_score":"","dti":35,"loan_purpose":"purchase","ltv":80,"occupancy":"primary","original_balance":200000,"original_rate":4.0,"original_term":360,"property_type":"single_family"},"Purchase example":{"credit_score":740,"dti":28,"loan_purpose":"purchase","ltv":70,"occupancy":"primary","original_balance":250000,"original_rate":4.5,"original_term":360,"property_type":"single_family"},"Refinance example":{"credit_score":660,"dti":44,"loan_purpose":"refinance","ltv":90,"occupancy":"primary","original_balance":350000,"original_rate":5.5,"original_term":300,"property_type":"condo"}},"results":{"Purchase example":{"probability":0.06782484383398801,"review_priority":false,"missing_fields":[]},"Refinance example":{"probability":0.17874631607724056,"review_priority":true,"missing_fields":[]},"Missing credit score":{"probability":0.06655446724305288,"review_priority":false,"missing_fields":["credit_score"]},"Invalid DTI":"dti: outside selected-source bounds (0–65 percent)"}}</script>
+<script>{
+// Shared strict input normalization for browser research inference.
+const FEATURES = ['credit_score','dti','ltv','original_balance','original_rate','original_term','loan_purpose','occupancy','property_type'];
+const NUMERIC = FEATURES.slice(0,6), CATEGORICAL = FEATURES.slice(6);
+const CATEGORIES = {loan_purpose:['purchase','cash_out','refinance'],occupancy:['primary','second_home','investment'],property_type:['single_family','condo','cooperative','manufactured','pud']};
+const BOUNDS = {credit_score:[300,850],dti:[0,998],ltv:[0,998],original_balance:[0,Infinity],original_rate:[0,100],original_term:[1,600]};
+const SENTINELS = {credit_score:[9999],dti:[999],ltv:[999]};
+const same = (a,b) => JSON.stringify(a)===JSON.stringify(b);
+const keysEqual = (value,expected) => value && typeof value==='object' && !Array.isArray(value) && same(Object.keys(value).sort(),[...expected].sort());
+const fail = message => {throw new Error(message);};
+
+function numericValue(field,value) {
+  if(value===null || value===undefined || (typeof value==='string' && !value.trim())) return null;
+  if(typeof value==='boolean' || !['string','number'].includes(typeof value)) fail(`${field}: expected a number`);
+  if(typeof value==='string' && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value.trim())) fail(`${field}: expected a decimal number`);
+  const number=Number(value);
+  if(!Number.isFinite(number)) fail(`${field}: nonfinite value`);
+  if((SENTINELS[field]||[]).includes(number)) return null;
+  const [low,high]=BOUNDS[field];
+  if(number<low || number>high) fail(`${field}: outside normalized interface bounds`);
+  if(field==='original_balance' && number===0) fail('original_balance must be positive');
+  if(['credit_score','original_term'].includes(field) && !Number.isInteger(number)) fail(`${field}: expected an integer`);
+  return number;
+}
+
+function validateApplication(values) {
+  if(!keysEqual(values,FEATURES)) fail('Application must contain exactly the nine eligible inputs');
+  const clean={};
+  for(const field of NUMERIC) clean[field]=numericValue(field,values[field]);
+  for(const field of CATEGORICAL) {
+    const value=values[field]===null || values[field]===undefined ? null : String(values[field]).trim() || null;
+    if(value!==null && !CATEGORIES[field].includes(value)) fail(`${field}: unreviewed category code`);
+    clean[field]=value;
+  }
+  return clean;
+}
+
+
+{
+const finite = value => typeof value === 'number' && Number.isFinite(value);
+const fail = message => { throw new Error(message); };
+const sigmoid = z => z >= 0 ? 1/(1+Math.exp(-z)) : Math.exp(z)/(1+Math.exp(z));
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+
+function createResearchPredictor(model) {
+  if (!model || model.format !== 'resl-calibrated-research-v1' || model.synthetic !== false ||
+      model.purpose !== 'noncommercial_academic_research' || model.family !== 'logistic_regression' ||
+      !same(model.features, FEATURES)) fail('Unsupported research package');
+  const prep = model.preprocessing, estimator = model.estimator, calibration = model.calibration;
+  if (!prep || prep.version !== 'mannan-preprocessing-v1' || prep.fit_split !== 'train' ||
+      !Number.isInteger(prep.training_count) || prep.training_count < 2) fail('Invalid training preprocessing');
+  const names = [];
+  for (const field of FEATURES.slice(0,6)) {
+    const stat = prep.numeric[field];
+    if (!stat || ![stat.median,stat.mean,stat.scale].every(finite) || stat.scale <= 0) fail('Invalid numeric preprocessing');
+    names.push(`${field}:scaled`,`${field}:missing`);
+  }
+  for (const field of FEATURES.slice(6)) {
+    const values = prep.categories[field];
+    if (!Array.isArray(values) || values.some(v => typeof v !== 'string' || !v) || new Set(values).size !== values.length) fail('Invalid saved categories');
+    for (const value of values) names.push(`${field}:value:${[...value].length}:${value}`);
+    names.push(`${field}:missing`,`${field}:unknown`);
+  }
+  if (!same(names,prep.feature_names) || !Array.isArray(estimator.coefficients) ||
+      estimator.coefficients.length !== names.length || !estimator.coefficients.every(finite) ||
+      !finite(estimator.intercept)) fail('Invalid logistic estimator');
+  if (!calibration || calibration.method !== 'sigmoid_on_logit' ||
+      ![calibration.slope,calibration.intercept].every(finite) || calibration.slope < 0 ||
+      !finite(model.review_cutoff) || model.review_cutoff < 0 || model.review_cutoff > 1) fail('Invalid calibration or cutoff');
+  return values => {
+    const clean = validateApplication(values), vector = [], groups = [];
+    if (clean.dti !== null && clean.dti > 65) fail('dti: outside selected-source bounds (0–65 percent)');
+    if (clean.ltv !== null && clean.ltv < 1) fail('ltv: outside selected-source bounds');
+    for (const field of FEATURES.slice(0,6)) {
+      const value = clean[field], stat = prep.numeric[field];
+      vector.push(((value === null ? stat.median : value)-stat.mean)/stat.scale,value === null ? 1 : 0);
+      groups.push(field,field);
+    }
+    for (const field of FEATURES.slice(6)) {
+      const value = clean[field], known = prep.categories[field];
+      for (const category of known) { vector.push(value === category ? 1 : 0); groups.push(field); }
+      vector.push(value === null ? 1 : 0,value !== null && !known.includes(value) ? 1 : 0);
+      groups.push(field,field);
+    }
+    if (!vector.every(finite)) fail('Nonfinite transformed input');
+    const z = vector.reduce((total,value,i) => total+value*estimator.coefficients[i],estimator.intercept);
+    const raw = sigmoid(z), clipped = Math.min(1-1e-12,Math.max(1e-12,raw));
+    const probability = sigmoid(calibration.slope*Math.log(clipped/(1-clipped))+calibration.intercept);
+    const terms = Object.fromEntries(FEATURES.map(f => [f,0]));
+    vector.forEach((value,i) => { terms[groups[i]] += value*estimator.coefficients[i]*calibration.slope; });
+    // Categorical terms are differences from a valid stated reference profile.
+    const reference = {loan_purpose:'purchase',occupancy:'primary',property_type:'single_family'};
+    for(const [field,value] of Object.entries(reference)) {
+      const index=names.indexOf(`${field}:value:${value.length}:${value}`);
+      if(index>=0) terms[field]-=estimator.coefficients[index]*calibration.slope;
+    }
+    return {probability, raw_model_probability:raw, review_priority:probability >= model.review_cutoff,
+      review_cutoff:model.review_cutoff, inputs:clean, model_name:model.model_name,
+      missing_fields:FEATURES.filter(f => clean[f] === null),
+      outside_training_ranges:Object.entries(model.training_ranges).filter(([f,b]) => clean[f] !== null && (clean[f] < b[0] || clean[f] > b[1])).map(([f]) => f),
+      associations:Object.entries(terms).sort((a,b) => Math.abs(b[1])-Math.abs(a[1])).slice(0,4),
+      lending_decision:null, input_provenance:'fictional demonstration',
+      warning:'Later-vintage calibration failed: this is not a reliable individual default probability.',
+      scope:model.population};
+  };
+}
+
+
+window.reslFrozenPredictor = createResearchPredictor;
+}
+}</script>
 <script>"use strict";
 
 const evidence = JSON.parse(document.getElementById("evidence").textContent);
@@ -718,7 +938,10 @@ const state = {
   dragged: false,
   pointer: null,
   curve: "roc",
-  calibrationHover: -1,
+  calibrationHover: 9,
+  point: evidence.pointPresets.frozen,
+  policy: evidence.pointPresets.frozen,
+  printMode: false,
 };
 const palette = {ink:"#f5f5ef",dim:"#b3bdc8",line:"#314051",lime:"#d0ed78",lav:"#b8a8ff",coral:"#ffa995"};
 
@@ -740,7 +963,9 @@ function go(index, update = true) {
     slide.classList.toggle("active", i === next);
   });
   state.index = next;
-  state.calibrationHover = -1;
+  setCalibrationGroup(9, false);
+  setPoint(evidence.pointPresets.frozen, "roc", false);
+  setPoint(evidence.pointPresets.frozen, "policy", false);
   readouts.title.textContent = deck[next].dataset.title;
   readouts.counter.textContent = String(next+1).padStart(2,"0")+" / "+deck.length;
   readouts.progress.value = next+1;
@@ -758,6 +983,7 @@ function go(index, update = true) {
       catch { location.hash = hash; }
     }
   }
+  if (currentNotes) renderNotes();
   replay();
 }
 window.addEventListener("hashchange",()=>go(readHash(),false));
@@ -822,6 +1048,7 @@ document.addEventListener("fullscreenchange",()=>{
 });
 document.addEventListener("keydown",(event)=>{
   if (event.ctrlKey || event.altKey || event.metaKey || readouts.index.open) return;
+  if (event.target instanceof HTMLInputElement && event.target.type==="range") return;
   const focusedControl = event.target instanceof Element && Boolean(event.target.closest("button,a,input,textarea,select"));
   if (event.key === "ArrowRight" || event.key === "PageDown" || (event.key === " " && !focusedControl)) {
     event.preventDefault(); go(state.index+1);
@@ -833,6 +1060,8 @@ document.addEventListener("keydown",(event)=>{
     event.preventDefault(); fullScreen();
   } else if (event.key.toLowerCase() === "r") {
     event.preventDefault(); replay();
+  } else if (event.key.toLowerCase() === "n") {
+    event.preventDefault(); openNotes();
   }
 });
 
@@ -840,9 +1069,7 @@ document.querySelectorAll("[data-replay]").forEach(button=>button.addEventListen
 document.querySelectorAll("[data-curve]").forEach(button => button.addEventListener("click",() => {
   state.curve = button.dataset.curve;
   document.querySelectorAll("[data-curve]").forEach(peer=>peer.setAttribute("aria-pressed",String(peer===button)));
-  document.getElementById("ranking-caption").textContent = state.curve==="roc"
-    ? "The violet point marks the frozen review cutoff."
-    : "The dashed line marks the 1.97% event rate. Precision is clipped at 15% to show detail near the event rate.";
+  updateCurveCaption();
   replay();
 }));
 
@@ -1059,10 +1286,14 @@ function drawRanking(canvas,progress) {
   ctx.save();ctx.beginPath();ctx.rect(plot.left,plot.top,plot.right-plot.left,plot.bottom-plot.top);ctx.clip();
   trace(ctx,points,progress,palette.lime);
   ctx.restore();
-  if(!pr && progress>.68) {
-    const x=xp(1-evidence.cutoff.specificity,1),y=yp(evidence.cutoff.recall,1);
+  const point=evidence.points[state.point];
+  const rate=point.tp/evidence.counts.positives;
+  const fallOut=point.fp/(evidence.counts.n-evidence.counts.positives);
+  const ppv=(point.tp+point.fp) ? point.tp/(point.tp+point.fp) : 1;
+  const x=xp(pr?rate:fallOut,xmax),y=yp(pr?ppv:rate,ymax);
+  if(progress>.50 && y>=plot.top){
     path(ctx,[[plot.left,y],[x,y],[x,plot.bottom]],{stroke:palette.lav,dash:[5,5],width:1.2});
-    circle(ctx,x,y,7,palette.lav,"#0d121a",2);
+    circle(ctx,x,y,8,palette.lav,"#0d121a",2);
   }
 }
 function drawCalibration(canvas,progress) {
@@ -1088,21 +1319,96 @@ function drawCalibration(canvas,progress) {
   });
 }
 const calibration=document.getElementById("calibration");
-calibration.addEventListener("pointermove",event=>{
-  const box=calibration.getBoundingClientRect();
-  const x=(event.clientX-box.left)*calibration.clientWidth/box.width;
-  const y=(event.clientY-box.top)*calibration.clientHeight/box.height;
-  let closest=-1, distance=28;
-  evidence.calibration.forEach((group,i)=>{
-    const d=Math.hypot(x-xp(group.mean_probability,.25),y-yp(group.observed_rate,.25));
-    if(d<distance) {closest=i;distance=d;}
-  });
-  if(closest!==state.calibrationHover){state.calibrationHover=closest;requestPaint();}
-});
-calibration.addEventListener("pointerleave",()=>{state.calibrationHover=-1;requestPaint();});
+const ranking=document.getElementById("ranking");
+const rocInput=document.getElementById("roc-position");
+const policyInput=document.getElementById("policy-position");
+const calibrationInput=document.getElementById("calibration-position");
 
+function comma(n) {return n.toLocaleString("en-US");}
+function putText(id,value) {document.getElementById(id).textContent=value;}
+function pointMetrics(point) {
+  const flags=point.tp+point.fp;
+  const recall=point.tp/evidence.counts.positives;
+  return {flags,recall,precision:flags?point.tp/flags:null,load:flags/evidence.counts.n};
+}
+function setPoint(index,which,paint=true) {
+  const i=Math.max(0,Math.min(index,evidence.points.length-1));
+  const p=evidence.points[i], m=pointMetrics(p);
+  const isPolicy=which==="policy";
+  if(isPolicy){
+    state.policy=i; policyInput.value=i;
+    putText("policy-load",percent(m.load,2));
+    document.getElementById("policy-fill").style.width=percent(m.load,4);
+    putText("policy-flagged",comma(m.flags)); putText("policy-tp",comma(p.tp));
+    document.querySelectorAll("[data-policy]").forEach(b=>b.setAttribute("aria-pressed",String(evidence.pointPresets[b.dataset.policy]===i)));
+  } else {
+    state.point=i; rocInput.value=i;
+    putText("roc-label",p.frozen?"Frozen operating point":"Published ROC operating point");
+    putText("roc-flagged",comma(m.flags));
+  }
+  putText(which+"-recall",percent(m.recall,2));
+  putText(which+"-precision",m.precision===null?"—":percent(m.precision,2));
+  if(paint) requestPaint();
+}
+rocInput.max=policyInput.max=evidence.points.length-1;
+rocInput.addEventListener("input",()=>setPoint(Number(rocInput.value),"roc"));
+policyInput.addEventListener("input",()=>setPoint(Number(policyInput.value),"policy"));
+document.getElementById("roc-reset").addEventListener("click",()=>setPoint(evidence.pointPresets.frozen,"roc"));
+document.querySelectorAll("[data-policy]").forEach(b=>b.addEventListener("click",()=>setPoint(evidence.pointPresets[b.dataset.policy],"policy")));
+
+function updateCurveCaption() {
+  putText("ranking-caption",state.curve==="roc"?"Drag along the curve to inspect a published ROC operating point.":"The dashed line marks the 1.97% event rate. Precision is clipped at 15% to show detail near the event rate.");
+}
+function plotPosition(canvas,event) {
+  const box=canvas.getBoundingClientRect();
+  return [(event.clientX-box.left)*canvas.clientWidth/box.width,(event.clientY-box.top)*canvas.clientHeight/box.height];
+}
+function chooseCurvePoint(event) {
+  const [x,y] = plotPosition(ranking,event),pr=state.curve==="pr";
+  const nearest=evidence.points.reduce((best,p,i)=>{
+    const tpr=p.tp/evidence.counts.positives;
+    const fpr=p.fp/(evidence.counts.n-evidence.counts.positives);
+    const ppv=(p.tp+p.fp) ? p.tp/(p.tp+p.fp) : 1;
+    const xx=xp(pr?tpr:fpr,1), yy=yp(pr?ppv:tpr,pr?.15:1);
+    const d=Math.hypot(xx-x,yy-y);
+    return d<best.d?{d,i}:best;
+  },{d:Infinity,i:state.point});
+  setPoint(nearest.i,"roc");
+}
+function setCalibrationGroup(i,paint=true) {
+  const index=Math.max(0,Math.min(i,evidence.calibration.length-1)),g=evidence.calibration[index];
+  state.calibrationHover=index;
+  calibrationInput.value=index+1;
+  putText("cal-group","Group "+(index+1)+" · "+comma(g.n)+" loans");
+  putText("cal-values",percent(g.mean_probability,2)+" / "+percent(g.observed_rate,2));
+  putText("cal-gap","+"+(100*(g.mean_probability-g.observed_rate)).toFixed(2)+" pp");
+  if(paint) requestPaint();
+}
+calibrationInput.addEventListener("input",()=>setCalibrationGroup(Number(calibrationInput.value)-1));
+function chooseCalibrationPoint(event) {
+  const [x]=plotPosition(calibration,event);
+  const nearest=evidence.calibration.reduce((best,p,i)=>{
+    const d=Math.abs(xp(p.mean_probability,.25)-x);
+    return d<best.d?{d,i}:best;
+  },{d:Infinity,i:9});
+  setCalibrationGroup(nearest.i);
+}
+function attachGraphDrag(canvas,choose) {
+  let pointerId=null;
+  canvas.addEventListener("pointerdown",event=>{
+    if(event.pointerType==="mouse" && event.button!==0) return;
+    pointerId=event.pointerId;
+    canvas.setPointerCapture(pointerId);
+    choose(event);
+  });
+  canvas.addEventListener("pointermove",event=>{if(pointerId===event.pointerId) choose(event);});
+  canvas.addEventListener("lostpointercapture",()=>{pointerId=null;});
+}
+attachGraphDrag(ranking,chooseCurvePoint);
+attachGraphDrag(calibration,chooseCalibrationPoint);
 function paintActive(now) {
   state.pendingFrame=0;
+  if(state.printMode) return;
   const elapsed=now-state.anim;
   const progress=state.paused?1:ease(elapsed/1450);
   const visible=deck[state.index].querySelector("canvas[data-viz]");
@@ -1153,6 +1459,107 @@ function demoCase(name) {
 }
 document.querySelectorAll("[data-case]").forEach(btn=>btn.addEventListener("click",()=>demoCase(btn.dataset.case)));
 demoCase("Purchase example");
+
+const predictor=window.reslFrozenPredictor(evidence.model);
+const whatInputs={credit_score:document.getElementById("what-credit"), dti:document.getElementById("what-dti"), ltv:document.getElementById("what-ltv")};
+const baselinePurchase=evidence.cases["Purchase example"];
+const baselineScore=predictor(baselinePurchase).probability;
+function updateWhatIf(){
+  const inputs={...baselinePurchase};
+  Object.entries(whatInputs).forEach(([k,v])=>{inputs[k]=Number(v.value);});
+  const outcome=predictor(inputs);
+  putText("what-credit-out",inputs.credit_score);
+  putText("what-dti-out",inputs.dti+"%");
+  putText("what-ltv-out",inputs.ltv+"%");
+  putText("what-score",percent(outcome.probability,2));
+  const delta=100*(outcome.probability-baselineScore);
+  putText("what-delta",(delta>=0?"+":"")+delta.toFixed(2)+" pp");
+  putText("what-raw",percent(outcome.raw_model_probability,3));
+  putText("what-state",outcome.review_priority?"Flagged at 13.49%":"Below 13.49%");
+}
+function resetWhatIf(){
+  Object.entries(whatInputs).forEach(([k,v])=>{v.value=baselinePurchase[k];});
+  updateWhatIf();
+}
+Object.values(whatInputs).forEach(input=>input.addEventListener("input",updateWhatIf));
+document.getElementById("what-reset").addEventListener("click",resetWhatIf);
+updateWhatIf();
+
+let currentNotes=null, clockStart=null, clockElapsed=0;
+const scheduled=evidence.presenters.reduce((acc,entry)=>[...acc,acc.at(-1)+entry[1]],[0]);
+const time=(seconds)=>Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0");
+function clock(){
+  return clockElapsed+(clockStart===null?0:(Date.now()-clockStart)/1000);
+}
+function renderNotes(){
+  if(!currentNotes || currentNotes.closed) return;
+  const doc=currentNotes.document;
+  const cue=evidence.presenters[state.index];
+  const put=(id,value)=>{const e=doc.getElementById(id); if(e) e.textContent=value;};
+  put("notes-slide",String(state.index+1).padStart(2,"0")+" / "+deck[state.index].dataset.title);
+  put("notes-plan",cue?cue[0]+" • "+time(cue[1])+" on this slide • "+time(scheduled[state.index])+"–"+time(scheduled[state.index+1])+" target elapsed":"Appendix / use for questions");
+  put("notes-copy",cue?cue[2]:"Use this exhibit for questions after the timed presentation.");
+  put("notes-next",deck[state.index+1]?"Next: "+deck[state.index+1].dataset.title:"End of presentation");
+  put("notes-clock",time(clock())+" / 25:00");
+  put("notes-toggle",clockStart===null?"Start timer":"Pause timer");
+}
+function openNotes(){
+  if(currentNotes&&!currentNotes.closed){currentNotes.focus();return;}
+  const win=window.open("","RESLD5Notes","popup,width=720,height=660");
+  if(!win){document.getElementById("notes").title="Allow popups for this deck to open presenter notes.";return;}
+  currentNotes=win;
+  const doc=win.document;
+  doc.open();
+  doc.write('<!doctype html><meta charset="utf-8"><title>RESL / Presenter Notes</title><style>body{margin:30px;background:#0d1118;color:#eef0ed;font:19px/1.48 system-ui,sans-serif}h1{line-height:1.12}p{max-width:68ch}strong{color:#d0ed78}button{background:#202932;color:#f5f5f5;border:1px solid #677582;padding:9px 12px;margin-right:8px;font:inherit;font-size:15px;cursor:pointer}.secondary{color:#a7b1be}</style><div><strong id="notes-clock"></strong> <button id="notes-toggle"></button><button id="notes-reset">Reset</button></div><h1 id="notes-slide"></h1><p><strong id="notes-plan"></strong></p><p id="notes-copy"></p><p id="notes-next" class="secondary"></p><button id="notes-prev">Previous slide</button><button id="notes-forward">Next slide</button>');
+  doc.close();
+  doc.getElementById("notes-toggle").addEventListener("click",()=>{
+    if(clockStart===null) clockStart=Date.now();
+    else {clockElapsed=clock();clockStart=null;}
+    renderNotes();
+  });
+  doc.getElementById("notes-reset").addEventListener("click",()=>{clockStart=null;clockElapsed=0;renderNotes();});
+  doc.getElementById("notes-prev").addEventListener("click",()=>go(state.index-1));
+  doc.getElementById("notes-forward").addEventListener("click",()=>go(state.index+1));
+  const interval=window.setInterval(()=>{
+    if(win.closed)window.clearInterval(interval);
+    else renderNotes();
+  },500);
+  renderNotes();
+}
+document.getElementById("notes").addEventListener("click",openNotes);
+
+let printSnapshot=null;
+window.addEventListener("beforeprint",()=>{
+  if (printSnapshot) return;
+  printSnapshot={curve:state.curve,point:state.point,policy:state.policy,group:state.calibrationHover,angle:state.sceneAngle,paused:state.paused,
+    mode:document.querySelector("[data-case][aria-pressed=true]").dataset.case,values:Object.fromEntries(Object.entries(whatInputs).map(([k,v])=>[k,v.value]))};
+  state.printMode=true;
+  document.documentElement.classList.add("print-deck");
+  state.sceneAngle=-.35;state.paused=true;state.curve="roc";
+  setPoint(evidence.pointPresets.frozen,"roc",false);setPoint(evidence.pointPresets.frozen,"policy",false);
+  setCalibrationGroup(9,false);updateCurveCaption();demoCase("Purchase example");resetWhatIf();
+  drawHero(hero,0);drawCohorts(document.getElementById("cohorts"),1);drawRanking(ranking,1);drawCalibration(calibration,1);
+  document.querySelectorAll("canvas[data-viz]").forEach(canvas=>{
+    let img=canvas.parentElement.querySelector(".print-figure");
+    if(!img){
+      img=document.createElement("img");
+      img.className="print-figure";
+      img.alt=canvas.getAttribute("aria-label");
+      canvas.after(img);
+    }
+    img.src=canvas.toDataURL("image/png");
+  });
+});
+window.addEventListener("afterprint",()=>{
+  if(!printSnapshot) return;
+  const v=printSnapshot;
+  printSnapshot=null;
+  document.documentElement.classList.remove("print-deck");
+  state.curve=v.curve;state.sceneAngle=v.angle;state.paused=v.paused;state.printMode=false;
+  setPoint(v.point,"roc",false);setPoint(v.policy,"policy",false);setCalibrationGroup(v.group,false);updateCurveCaption();demoCase(v.mode);
+  Object.entries(v.values).forEach(([k,value])=>{whatInputs[k].value=value;});updateWhatIf();
+  requestPaint();
+});
 
 let touchStart=null;
 viewport.addEventListener("touchstart",event=>{
