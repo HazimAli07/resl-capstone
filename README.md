@@ -2,7 +2,7 @@
 
 Mortgage-risk research for INFO53883 at Sheridan. The current application uses a model trained on **real Freddie Mac mortgage records**. The selectable example profiles are invented. The tool does not approve, reject or price loans.
 
-**[Open the application](https://hazimali07.github.io/resl-capstone/)**
+**[Open the application](https://hazimali07.github.io/resl-capstone/)** · **[Open the interactive D5 presentation](https://hazimali07.github.io/resl-capstone/presentation/)**
 
 ## Current submission status — November 27, 2026
 
