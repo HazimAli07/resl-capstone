@@ -1,5 +1,8 @@
 # PR3 working draft and evidence - Team 2B
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 **Project:** RESL origination-time mortgage-risk research prototype  
 **Course:** INFO53883  
 **Evidence cutoff:** October 26, 2026 (Toronto)  

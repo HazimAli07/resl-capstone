@@ -1,5 +1,8 @@
 # Hazim - model, input contract and integration handoff
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Prepared October 26, 2026 (Toronto), with AI coding assistance. Technical review
 material for D2 #1 (1.1), #5 (2.1), #9 (3.1) and #13 (4.1).
 No source permission, human approval, meeting or signature is inferred.

@@ -1,5 +1,15 @@
 # Team tasks and contribution evidence
 
+## Current status — December 12, 2026
+
+HazimAli07 owns the remaining GitHub work. Earlier task assignments below are the original plan, not certification of individual completion. Contributions and reviews remain tied to the actual Git history and review records.
+
+The real-data model, public app and research review are implemented. Remaining issues are calibration/new-data follow-up (#11), D3 final review/signatures/submission evidence (#15), and D4/D5 review, video, presentation slot, offline smoke test and rehearsal (#16). D4 and D5 review PDFs are prepared privately; that does not establish submission or participation-sheet approval. Current deadlines and artifact instructions are in the [documentation index](README.md#course-submissions).
+
+External teammate review is optional for repository-owner changes. No unverified teammate approval, completed meeting decision or contribution is claimed. Genuine GPS completion and course submissions require separate team action.
+
+## Historical D2 work plan
+
 Names follow D2. The initial repository and code were prepared with coding assistance under Hazim's account on October 17. No commits, reviews, meetings or completed tasks are attributed to other team members. Each member must understand, verify and contribute their own work under the course requirements.
 
 ## Proposed checkpoint: October 19, 2026, 6 p.m. Toronto

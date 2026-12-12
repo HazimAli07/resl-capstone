@@ -1,5 +1,8 @@
 # Team account access - October 17, 2026
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Usernames were supplied in the capstone Messages group and verified on GitHub. Invitations were sent to all three members. This record is a snapshot; check the repository for later acceptance or task changes.
 
 | Member | Account | Access status | Assigned issues |

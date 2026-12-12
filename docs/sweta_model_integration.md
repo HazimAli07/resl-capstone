@@ -1,5 +1,8 @@
 # Sweta — model integration handoff
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 October 26, 2026 (Toronto). AI-assisted technical review aid for tasks #7,
 #11 and #15; not submitted academic-report prose. Existing teammate files
 and implementations remain unchanged.

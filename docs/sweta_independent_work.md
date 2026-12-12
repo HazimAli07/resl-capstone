@@ -1,5 +1,8 @@
 # Sweta — independent research tools
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 D2 tasks 2.3, 3.3 and 4.3; guide supplement supports 1.3. Prepared with AI assistance for technical review, not as assessed report prose. This branch adds only Sweta-owned files and updates her evidence notes. Existing ingestion, mapping, split, access and teammate deliverables remain unchanged.
 
 ## Run and repeat

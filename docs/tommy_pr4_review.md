@@ -1,5 +1,8 @@
 # Tommy — independent quality and chronological-split review
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Prepared November 3, 2026 (America/Toronto), with Codex assistance. This is an
 independent software and evidence review for issue #4. It is not source
 acceptance, an access attestation, or a claim of real-cohort validation.

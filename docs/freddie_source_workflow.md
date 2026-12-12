@@ -1,5 +1,8 @@
 # Freddie Mac source workflow - November 7, 2026
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Hazim completed individual Clarity registration and acquired the official Standard sample archives for 2016, 2019 and 2022. Each archive contains an origination file and its monthly performance file. The samples and their vintage-to-partition assignments remain provisional.
 
 The public acquisition manifest records filenames, archive byte sizes, SHA-256 checksums, expected member names, the download date, portal, guide reference and performance cutoff. It contains no loan records, borrower IDs, local paths or credentials. The downloaded ZIPs remain in ignored local storage.

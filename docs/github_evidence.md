@@ -1,5 +1,8 @@
 # GitHub evidence - October 17, 2026
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Repository: https://github.com/HazimAli07/resl-capstone
 
 Initial code commit: https://github.com/HazimAli07/resl-capstone/commit/87798501f31bf78e0dc12029e6bf541465a698e3

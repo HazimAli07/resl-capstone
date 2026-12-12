@@ -1,5 +1,8 @@
 # D2 1.3 — outcome review, October 26, 2026
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Status: normalized-policy implementation checked using synthetic cases; source-guide verification and independent review remain pending. Prepared with AI assistance for Sweta's review. Related issues: #3 and #15. This is not evidence that the full task is accepted.
 
 ## Scope and results

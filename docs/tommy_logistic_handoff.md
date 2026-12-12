@@ -1,5 +1,8 @@
 # Tommy — logistic baseline handoff
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Prepared November 3, 2026 with Codex assistance for issues #4 and #8. This
 handoff documents software behavior and dependencies; it is not a report
 submission or independent acceptance of source/model results.
