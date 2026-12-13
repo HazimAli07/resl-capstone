@@ -1,5 +1,8 @@
 # PR2 evidence record
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Reporting window: October 13-20, 2026, as printed in the supplied PR schedule. Current factual cutoff: October 17. PR2 deadline: October 20, 3 p.m. Toronto, confirmed on SLATE.
 
 ## Completed in this setup session

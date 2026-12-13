@@ -2,21 +2,36 @@
 
 Mortgage-risk research for INFO53883 at Sheridan. The current application uses a model trained on **real Freddie Mac mortgage records**. The selectable example profiles are invented. The tool does not approve, reject or price loans.
 
-**[Open the application](https://hazimali07.github.io/resl-capstone/)** · **[Open the interactive D5 presentation](https://hazimali07.github.io/resl-capstone/presentation/)**
+**[Open the application](https://hazimali07.github.io/resl-capstone/)**
 
-## Current submission status — November 27, 2026
+**[Open the interactive presentation](https://hazimali07.github.io/resl-capstone/presentation/)**
+
+**[Review the documentation](docs/README.md)**
+
+## Review the project
+
+1. Open the application and follow the [demonstration walkthrough](docs/mini_demo_walkthrough.md).
+2. Read the [source mapping and evaluation review](docs/research_review_2026-11-27.md), [input contract](docs/data_contract.md) and [outcome rules](docs/label_policy.md).
+3. Compare the [pre-test freeze](docs/research_freeze_2026-11-27.md) with the [published aggregate results](https://hazimali07.github.io/resl-capstone/study.json).
+4. Run the software checks below. Source-level experiments require separately permitted data access and the matching private study records.
+
+The hosted application uses the real-data logistic model. `resl/demo_web/` is an earlier synthetic-only implementation; its forest and example scores do not describe the current application.
+
+## Deliverables — December 12, 2026
 
 | Deliverable | Current status |
 | --- | --- |
-| PR1–PR6 | Earlier progress reports; PR6 submission confirmed by Hazim |
-| PR7 | Submitted November 26, 2026; confirmed by the submission-history screenshot supplied by Hazim |
+| PR1–PR6 | Earlier progress reports; PR6 submission is team-confirmed |
+| PR7 | November 26 upload confirmed by a submission-history screenshot |
 | D3 — Performance, Quality and Ethical Consideration Report | Five report pages plus the current GPS sheet prepared. Final review, fresh signatures and submission date remain. No D3 upload has been confirmed |
-| D4 — Final Technical Report | Upcoming; due December 8 at 3 p.m. Toronto, subject to the current course instructions |
-| D5 — Presentation and demonstration | Final slides and rehearsal remain; recorded slide deadline December 15 at 3 p.m. Toronto. Confirm the assigned presentation slot |
+| D4 — Final Technical Report | 17-page editable report and unsigned GPS-first review PDF prepared privately. Student numbers, genuine signatures/date and final review remain. Due December 18 at 11:59 p.m. Toronto |
+| D5 — Presentation and demonstration | 26-slide PDF and unsigned GPS-first review copy prepared privately. The public interactive version has 23 slides. Video, signatures/date, presentation-slot confirmation and timed rehearsal remain. Due December 15 at noon Toronto |
 
-D3 is due **December 1, 2026, at 3 p.m. Toronto**. The course instructions require one PDF with the signed GPS first and a stapled hardcopy in class. Sweta is designated to complete the final review before submission. This is a planned review, not a claim that review or upload has already happened.
+Prepared files are distinct from submitted work. No D3, D4 or D5 submission receipt is recorded here. Current deadlines were checked on SLATE on December 12; older planning dates in historical notes are superseded.
 
-D3 covers the actual study population, fixed model comparison, held-out results, ROC and calibration charts, software/data quality, ethical limitations and development reflection. Reports, submission screenshots and participation signatures stay outside this public repository. The team must review and author its final assessed wording under the course requirements.
+D4 and D5 are submitted to their respective SLATE assignments as single PDFs with a genuinely signed GPS first. D4 also requires a stapled printed copy; printed slides are not required. The December 11 announcement separately requests access to the GitHub link, unlisted YouTube demo link, slides PDF and technical report together on Teams. It does not identify a team or channel; that destination still needs clarification. See the [official course references](docs/README.md#course-submissions).
+
+Reports, student numbers, submission screenshots and participation signatures stay outside this public repository. The team must review the final assessed material under the course requirements.
 
 ## Real-data study
 
@@ -65,9 +80,11 @@ The black-and-gold website opens with an interactive 3D architectural scene, ani
 
 Python and browser inference matched across all 49,960 normalized test applications, with maximum absolute difference 2.22e-16. Regression tests cover outcome endpoints, source codes, missingness, chronology, calibration, cutoff ties, package integrity and inference parity. Software tests and predictive performance are reported separately.
 
-Run the local checks after installing the pinned optional model/demo dependencies:
+The complete local suite passed **258 tests with no skips on December 12, 2026**. This is a software check, separate from the November 27 mortgage evaluation. For a full local check, use Python 3.12 and Node.js, then run from the repository root:
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements-model.txt -r requirements-demo.txt
 python -m unittest discover -s tests -v
 ```
@@ -85,6 +102,8 @@ python -m resl.build_research_site \
 ```
 
 The builder selects explicit public assets and verifies the frozen model/test evidence. The self-contained offline HTML is a backup; the hosted URL remains the primary application.
+
+See [verification and reproduction](docs/verification.md) for the check scopes and the distinction between public fixture tests, private research execution and browser demonstrations. Direct offline-file execution still requires a manual smoke test on the presentation computer.
 
 ## Data and operating boundaries
 

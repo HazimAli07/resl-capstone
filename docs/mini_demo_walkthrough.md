@@ -1,71 +1,28 @@
-# RESL mini demo: 3–5 minutes
+# Hosted research demonstration
 
-Open https://hazimali07.github.io/resl-capstone/ in a browser. GitHub Pages hosts
-the website. The saved model runs in the page; your laptop does not need to host
-a server, install Python or stay switched on for others to use their copies.
-Fictional application inputs remain in each visitor's browser.
+Open [the live application](https://hazimali07.github.io/resl-capstone/). GitHub Pages serves it and the visitor's browser calculates the result. No local Python server is required. Use fictional application inputs.
 
-## Understand the model first
+The current model is L2 logistic regression with C=0.1, trained on real permitted Freddie Mac records, with training-fitted preprocessing and validation-fitted calibration. The earlier 64-tree synthetic mini demo in `resl/demo_web/` is separate; its 8.1/49.2/16.8 scores do not describe the current app.
 
-The demo uses a **random forest**: 64 decision trees process nine origination
-inputs. Each tree follows learned questions to an output. The forest averages
-those outputs and multiplies by 100 for the displayed illustrative signal.
+## Four-to-five-minute walkthrough
 
-This package was trained on **113 observed invented loans**. It proves that the
-software calculation works. The real Freddie Mac training/evaluation is still
-pending. Accuracy must be measured by comparing predictions with known outcomes
-on appropriate evaluation loans. The signal for one example is a separate value.
-Real-data accuracy is currently unmeasured.
+1. **Introduce the study.** Nine origination fields predict a serious payment problem within 24 scheduled payment months. Train/validation/test use 2016/2019/2022. Demonstration application profiles are invented.
+2. **Open Workspace and run Purchase.** The recorded preset result is approximately 6.78%. A lower output means a lower event tendency within this model; it is not a credit score or a validated individual lending probability.
+3. **Compare profiles.** Refinance gives approximately 17.87%; Missing Credit gives approximately 6.66%. Several fields differ across presets; this is not a causal effect of refinancing. Missing credit uses saved training imputation and a missing indicator.
+4. **Show validation.** Credit 1000 or DTI 80 is rejected and the previous result is cleared. Restore a valid preset.
+5. **Inspect Performance.** AUC is 0.7518 on 44,882 observed test loans with 884 events. Mean estimate is 10.15% versus 1.97% observed. At the frozen cutoff, 23.20% are flagged; recall is 59.28% and precision 5.03%.
+6. **Explain the limit.** Ranking exceeds random, but calibration and the intended 10% review workload did not transfer. No approval, rejection or pricing is produced. Model changes need new validation and unused evaluation data.
 
-## Walkthrough
+Nine inputs expand to 29 terms. The estimator calculates a weighted logistic score, then applies saved calibration. [Python/browser agreement](verification.md) verifies calculation, not predictive quality. Explanations describe model associations relative to a stated reference profile, not causal effects or lending reason codes.
 
-**0:00–0:45 — Explain the model.**
+## Questions to expect
 
-Open **How the model works**. Explain the nine inputs, saved preprocessing and
-64-tree average. Point out that today's training examples are fictional.
+- **Accuracy?** 77.16% at the frozen cutoff. Always predicting no event gives 98.03% and misses all events. Report ranking, calibration, precision/recall and review load together.
+- **Can banks use it?** It is a research prototype. Institutional validation, appropriate rights/data, fairness, security, governance and user evidence remain.
+- **Where are the real records?** In private permitted storage. Public GitHub and the app contain code, derived settings and aggregate results, not licensed rows or private predictions.
+- **Must a laptop stay on?** No. GitHub serves the assets and each visitor calculates in their browser.
+- **Internet failure?** Use the supplied self-contained backup after manually testing it on the presentation computer. Package/syntax checks do not establish direct offline execution.
 
-**0:45–1:45 — Run and compare applications.**
+## Before presenting
 
-Open **Application**, keep **Purchase** and click **Review application**. Its
-illustrative signal is 8.1/100. Run **Refinance** to see 49.2/100, then open
-**Compare examples**. Lower output means a smaller synthetic-model risk signal;
-the values are not calibrated real default probabilities or lending risk bands.
-
-**1:45–2:45 — Missing data and invalid inputs.**
-
-Choose **Missing information** and run it. Show the missing-credit-score note,
-saved training median and missingness flag. Enter `1000` as Credit score and
-review again: the app rejects it and clears the previous result.
-
-**2:45–3:45 — Project progress and remaining work.**
-
-Open **Project progress**. The source reader and structural checks are merged.
-This app demonstrates validation, saved preprocessing and forest inference.
-The remaining research is source/date/label/split acceptance, actual mortgage
-training/comparison, calibration and untouched final-test evaluation.
-
-**3:45–5:00 — Questions.**
-
-- **What is the accuracy?** Real-mortgage predictive accuracy is not measured
-  yet. Software test pass counts measure program behavior.
-- **What does 8.1 mean?** The average output of the demo's trees, expressed on a
-  0–100 scale for that fictional application.
-- **Does this approve a loan?** No. It supports a research workflow and human
-  review; no approval, rejection or pricing decision is produced.
-- **Does my laptop have to stay on?** No. GitHub serves the website and each
-  visitor's browser runs the saved model.
-- **Where is the licensed data?** Outside public GitHub. The hosted site has
-  only code, fictional examples and the synthetic-trained model.
-
-## Before class
-
-Open the public link, run all three examples and keep the app tab open. Use
-this document for the rehearsal steps.
-No localhost address or Terminal session is needed for the hosted demo.
-
-## Developer reproduction
-
-Run `python -m resl.build_demo_site --out _site` to produce the eight explicit
-site files. Publish those files to the configured `gh-pages` branch. The
-repository's Python runner remains available for development checks, while the
-public website uses the JavaScript inference tested for Python parity.
+Confirm the slot and allowed duration. Rehearse the final slides, three valid presets and an invalid-input case; check the actual presentation computer and backup. Record the demo separately, upload it unlisted on YouTube and provide its real link. No video has been recorded by this repository review.

@@ -1,5 +1,8 @@
 # D2 1.3 — guide review supplement, October 26, 2026
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 AI-assisted technical review aid for Sweta and the team; not progress-report prose.
 
 ## Public reference checked

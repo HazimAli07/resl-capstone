@@ -1,5 +1,8 @@
 # PR6: Freddie Mac source reader
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Work in progress on `hazim/pr6-source-reader`. No teammate reviewers are
 required or requested.
 

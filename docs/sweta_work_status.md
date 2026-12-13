@@ -1,5 +1,8 @@
 # Sweta task evidence — October 26, 2026
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Prepared with AI assistance for Sweta's review. This is an evidence snapshot, not a submitted progress report or team approval.
 
 | Issue | Work available now | Still required |

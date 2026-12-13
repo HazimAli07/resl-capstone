@@ -1,5 +1,8 @@
 # Sweta PR4 technical evidence — November 2–8, 2026
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Codex-assisted implementation and review notes for Sweta (`shwetachd1`), recorded November 2. Relates to #3, #7 and #15; all remain open. These are factual technical aids, not assessed report prose or participant certification. The repository's prior course-policy notes prohibit AI-generated submitted narrative; students must author the report and verify current assistance rules. No report, GPS, signature, message, merge or deployment is authorized by this handoff.
 
 ## Checkout and preserved integration

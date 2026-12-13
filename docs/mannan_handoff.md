@@ -1,5 +1,8 @@
 # Mannan — independent implementation and handoff
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Prepared October 26, 2026 with AI coding assistance for review under Mannan's
 account. This is technical work and a review aid, not submitted report prose.
 Related tasks: #2 (1.2), #6 (2.2), #10 (3.2), #14 (4.2).

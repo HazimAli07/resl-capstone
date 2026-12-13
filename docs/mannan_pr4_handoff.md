@@ -1,5 +1,8 @@
 # Mannan — source mapping and preprocessing, November 2–8, 2026
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 Prepared November 2, 2026 (America/Toronto) for technical review under
 `Mannan1398`. Relates to #2 and #6; both remain open. Codex assisted the
 implementation, tests and these working notes. Mannan must understand and verify

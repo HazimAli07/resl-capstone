@@ -1,5 +1,8 @@
 # Hazim PR4 input and experiment readiness - November 2, 2026
 
+> Historical development record. For the current study, deployment and task status, use the [documentation index](README.md). Statements below describe their recorded checkpoint.
+
+
 AI-assisted implementation for review, linked to D2 tasks 1.1 / #1, 2.1 / #5 and 3.1 / #9. This record does not attest to data permission, a teammate meeting or independent acceptance.
 
 ## Completed in this change
