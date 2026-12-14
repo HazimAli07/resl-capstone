@@ -1,4 +1,4 @@
-"""Train-only preprocessing for normalized inputs; Codex-assisted D2 2.2 work."""
+"""Fit numeric statistics and category encodings on training loans only."""
 import copy
 import math
 from statistics import median, mean, pstdev

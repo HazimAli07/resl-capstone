@@ -1,19 +1,43 @@
-# Local verification - October 17, 2026
+# Verification and reproduction
 
-Environment: Python 3.12.14, git version 2.54.0 (Apple Git-157). The current pipeline and tests use Python's standard library. Third-party modelling, database and UI tools listed in D1/PR1 are planned; their execution has not been verified in this starter project.
+## Run the test suite
 
-Commands run from the repository root:
+Use Python 3.12 and Node.js. Run these commands from the repository root in a POSIX shell.
 
-```bash
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-model.txt -r requirements-demo.txt
 python -m unittest discover -s tests -v
-python -m resl.check_data --origination data/synthetic/origination.csv --performance data/synthetic/performance.csv --synthetic --train-before 2018-01-01 --test-from 2019-01-01 --out results/synthetic-check.json
 ```
 
-Result: all 16 tests passed locally. The synthetic example processed 6 made-up loans and 92 monthly rows: 2 positive examples, 1 complete-follow-up negative and 3 censored examples (early payoff, short follow-up and an internal gap). Split counts: 2 training, 2 validation and 2 test loans, based on arbitrary fixture dates. These are software-check outputs, not fitted-model metrics or observed borrower results.
+Set `RESL_NODE` to the Node executable if it is outside your PATH. Check the final summary for skipped tests. Optional model and browser checks require the dependencies above. Public checks use controlled fixtures and can run without licensed data.
 
-Covered cases include event/horizon boundaries, foreclosure/REO, missing follow-up, early payoff, duplicate IDs/months, orphan joins, excluded repayment fields and disjoint chronological splits. Actual source-code mapping, units, date alignment and real cohort validation are pending.
+The tests cover source formats, duplicate keys, payment-window boundaries, censoring, training-only preprocessing, cutoff ties, frozen model identity, input validation and agreement between Python and JavaScript.
 
-A GitHub Actions workflow is configured separately. Its verified status and run URL must be read from GitHub, not inferred from this local test.
+[GitHub Actions](https://github.com/HazimAli07/resl-capstone/actions) records each automated run. The source workflow uses an intentionally incomplete review fixture and checks that it blocks training. This is a guard against accidental use of unreviewed inputs.
 
-GitHub Actions verification: the workflow completed successfully on October 17: https://github.com/HazimAli07/resl-capstone/actions/runs/39042829327 .
-The real-data path was also exercised and stopped with the expected access-confirmation error while the permission record remained false.
+## Inspect the deployed research model
+
+| Check | Evidence |
+| --- | --- |
+| Model identity | Compare the SHA-256 of [model.json](https://hazimali07.github.io/resl-capstone/model.json) with the [manifest](https://hazimali07.github.io/resl-capstone/manifest.json) and the [pre-test freeze](research_freeze_2026-11-27.md). |
+| Scoring agreement | Python and JavaScript scores differed by at most 2.22 × 10⁻¹⁶ across 49,960 normalized inputs. |
+| Prediction quality | The [aggregate results](https://hazimali07.github.io/resl-capstone/study.json) evaluate 44,882 loans with observed outcomes. They include 884 events. |
+| Baseline correction | The [audit](research_review_2026-11-27.md) explains the inclusive rule boundaries corrected after testing. The selected estimator and primary test results reproduced unchanged. |
+
+A matching implementation can still produce poorly calibrated estimates. Any revised model or review policy requires a new validation plan and another independent evaluation cohort.
+
+## Rebuild the research application
+
+This step requires the matching private experiment outputs and cohort evidence. The public repository alone supports software checks. To explore the saved estimator without private data, [open the application](https://hazimali07.github.io/resl-capstone/).
+
+```sh
+python -m resl.build_research_site \
+  --model-dir models/d3_2026-11-27 \
+  --cohort-dir data/processed/d3_2026-11-27 \
+  --out results/research-site \
+  --offline-out results/RESL_Offline.html
+```
+
+The builder verifies model identity against the test evidence and exports an explicit set of public assets. The interactive presentation lives separately under `presentation/` on the publishing branch.

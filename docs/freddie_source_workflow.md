@@ -1,30 +1,23 @@
-# Freddie Mac source workflow - November 7, 2026
+# Freddie Mac source verification
 
-Hazim completed individual Clarity registration and acquired the official Standard sample archives for 2016, 2019 and 2022. Each archive contains an origination file and its monthly performance file. The samples and their vintage-to-partition assignments remain provisional.
+The study uses three Standard samples from the Freddie Mac Single-Family Loan-Level Dataset. Each archive pairs a mortgage origination file with monthly performance records. The [acquisition manifest](freddie_source_manifest.json) records archive names, sizes, SHA-256 fingerprints, expected members and the source release. The [access record](data_access.json) documents the original acquisition. The later [research protocol](research_protocol_2026-11-27.md) fixes the vintage assignments and study design.
 
-The public acquisition manifest records filenames, archive byte sizes, SHA-256 checksums, expected member names, the download date, portal, guide reference and performance cutoff. It contains no loan records, borrower IDs, local paths or credentials. The downloaded ZIPs remain in ignored local storage.
+## Public check
 
-## What runs on GitHub
+Run the metadata check without access to the loan records.
 
-The Freddie Mac source checks workflow validates the public manifest and exercises file-integrity failures using tiny invented ZIP contents. It verifies that the access record passes while the unaccepted source/timing/label/split review still blocks actual training. The metadata-only report explicitly says that local archives were not verified in CI. GitHub-hosted jobs do not download, receive, analyze or train on licensed loan records, and need no Freddie Mac password or token.
-
-## Repeat the local acquisition verification
-
-Register and download the samples directly from the official [Clarity portal](https://claritydownload.fmapps.freddiemac.com/CRT/#/sflld) under your own permitted access. The repository records Hazim's acquisition; it does not transfer his account or acceptance to another person. Read the applicable [dataset terms](https://capitalmarkets.freddiemac.com/crt/docs/pdfs/fre_terms_conditions_sflld.pdf) before use. Their restrictions on redistribution are why the public repository contains provenance and code rather than the source archives.
-
-Place the original sample ZIPs in `data/raw/freddie_mac/2026-11-07/`, then run from the repository root:
-
-```bash
-python -m resl.freddie_source --archive-dir data/raw/freddie_mac/2026-11-07 --out results/freddie-source-local.json
-python -m resl.hazim_readiness --out results/actual-data-readiness.json
+```sh
+python -m resl.freddie_source --metadata-only --out results/source-metadata.json
 ```
 
-The first command checks all three files against the recorded sizes and SHA-256 values, exact origination/performance member names and ZIP CRCs. It does not extract or interpret loan rows. Missing or changed files fail; it never silently substitutes a metadata-only check.
+The source workflow tests file-integrity failures using invented archives. It also checks that the intentionally incomplete [example review](hazim_review.example.json) blocks training, even when data access is recorded. This check does not evaluate the separate private review used in the completed study.
 
-The readiness command currently returns exit 2 and `ready=false`. Access is now recorded, but the nine-feature origination timing review, raw-to-normalized source/label/calendar mapping, chronological splits and exact prepared-input hashes are still unaccepted. The examples in `docs/data_access.example.json` and `docs/hazim_review.example.json` remain deliberately unaccepted.
+## Local archive check
 
-## Next processing step
+Researchers with their own permitted access can obtain the archives through the [Clarity portal](https://claritydownload.fmapps.freddiemac.com/CRT/#/sflld). Review the [dataset terms](https://capitalmarkets.freddiemac.com/crt/docs/pdfs/fre_terms_conditions_sflld.pdf) before using the records. Keep the matching original ZIPs in the ignored local directory below.
 
-The source text is headerless and pipe delimited. Prepare a reviewed adapter before feeding it into the existing normalized CSV tools. First-payment month is not an exact origination date. Agree the calendar anchor, terminal/unknown codes, 24-month follow-up, label availability and study partitions. Save prepared files under ignored `data/processed/`; record their hashes in a genuine accepted review. Fit preprocessing and candidate models on accepted observed training rows only, compare on the same validation loans and keep the final test outside selection.
+```sh
+python -m resl.freddie_source --archive-dir data/raw/freddie_mac/2026-11-07 --out results/source-local.json
+```
 
-An archive-integrity pass does not accept those decisions or establish mortgage-model performance. No real-data model training, calibration or final-test evaluation is claimed by this acquisition workflow. Code and documentation were prepared with Codex assistance.
+The check verifies archive sizes, fingerprints, member names and CRCs. A different release may have different fingerprints. The [source and evaluation review](research_review_2026-11-27.md) documents how the selected release maps to the study fields, calendar and outcome.

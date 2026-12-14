@@ -1,3 +1,3 @@
-"""Starter checks for Team 2B's RESL research prototype."""
+"""Mortgage cohort construction, model evaluation and browser deployment."""
 
 __version__ = "0.1.0"

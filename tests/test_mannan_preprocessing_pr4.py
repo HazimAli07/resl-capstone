@@ -1,4 +1,4 @@
-"""Codex-assisted PR4 regressions using exclusively invented loan fixtures."""
+"""Regression tests for training-only preprocessing using synthetic loans."""
 import copy
 import importlib.util
 import json

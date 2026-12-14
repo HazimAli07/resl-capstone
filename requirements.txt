@@ -1,2 +1,2 @@
-# The initial data-checking code uses only the Python standard library.
-# Add and pin third-party packages when they are installed and actually used.
+# Core data checks use the Python standard library.
+# For the complete test suite, install requirements-model.txt and requirements-demo.txt.
