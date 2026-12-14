@@ -1,15 +1,18 @@
-## Task and owner
+## Summary
 
-Issue: #
-Actual contributor:
+Describe the change, who contributed, and which issue or study question it addresses.
 
-## What changed
+## Verification
 
-## What I ran and observed
+List the commands you ran and the results, including skipped tests. For a browser change, include the profile, expected estimate and observed result.
 
-## Data and limitations
+## Research and data checks
 
-- [ ] No licensed loan records, borrower outputs or credentials are included.
-- [ ] Any examples/results are labelled as real or synthetic accurately.
-- [ ] No test data was used to fit preprocessing, tune models or choose cutoffs.
-- [ ] Repository owner has authorized the merge. External teammate review is optional.
+- [ ] The patch excludes licensed loan rows, individual borrower outputs, secrets and credentials.
+- [ ] Examples distinguish fictional inputs from aggregate results on historical loans.
+- [ ] Changes to inputs, outcome rules, fitted parameters or thresholds are documented. The original held-out cohort remains separate from tuning.
+- [ ] Changes to the website preserve the interactive presentation and the model integrity check.
+
+## Review
+
+Describe any limitations or checks that still need attention. Confirm repository owner authorization before merging.
